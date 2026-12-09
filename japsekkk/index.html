@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Japan Sekai - Kurikulum Lengkap JLPT N5</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+        .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+        .main-content { padding-top: 24px; padding-bottom: 48px; }
+
+        /* Navbar */
+        .navbar {
+            background-color: #162b49;
+            color: #ffffff;
+            padding: 14px 0;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .brand {
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .brand-dot { color: #e11d48; font-size: 14px; }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .nav-links button, .nav-links a {
+            background: transparent;
+            border: none;
+            color: #dbeafe;
+            text-decoration: none;
+            font-size: 14px;
+            padding: 6px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .nav-links button:hover, .nav-links button.active,
+        .nav-links a:hover, .nav-links a.active {
+            background-color: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+        }
+        .nav-user {
+            margin-left: 6px;
+            padding-left: 10px;
+            border-left: 1px solid rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Hero & Cards */
+        .hero-header {
+            background: linear-gradient(135deg, #162b49 0%, #1e3a8a 100%);
+            color: #ffffff;
+            padding: 28px;
+            border-radius: 10px;
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+        .hero-header h1 { font-size: 24px; margin-bottom: 6px; }
+        .hero-header p { color: #cbd5e1; font-size: 14px; max-width: 640px; }
+        .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+        .btn {
+            display: inline-block;
+            padding: 9px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 6px;
+            text-decoration: none;
+            border: 1px solid transparent;
+            cursor: pointer;
+            text-align: center;
+            font-family: inherit;
+            transition: opacity 0.15s ease, background-color 0.15s ease;
+        }
+        .btn:hover { opacity: 0.92; }
+        .btn-sm { padding: 6px 12px; font-size: 13px; }
+        .btn-primary { background-color: #1d4ed8; color: #ffffff; }
+        .btn-primary:hover { background-color: #1e40af; }
+        .btn-secondary { background-color: #e2e8f0; color: #1e293b; }
+        .btn-secondary:hover { background-color: #cbd5e1; }
+        .btn-success { background-color: #15803d; color: #ffffff; }
+        .btn-danger { background-color: #dc2626; color: #ffffff; }
+        .btn-light { background-color: #ffffff; color: #162b49; }
+        .btn-outline-light {
+            background-color: transparent;
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+        .btn-outline-light:hover { background-color: rgba(255, 255, 255, 0.12); }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .stat-card h3 { font-size: 13px; color: #64748b; font-weight: 600; margin-bottom: 6px; }
+        .stat-card .number { font-size: 26px; font-weight: 700; color: #162b49; }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .page-header h1, .page-header h2 { font-size: 20px; color: #162b49; }
+
+        .tab-group { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+
+        .filter-bar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .filter-bar input, .filter-bar select {
+            padding: 9px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        th { background-color: #f8fafc; color: #334155; font-weight: 600; }
+        .jp-text { font-size: 16px; }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 9px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 999px;
+        }
+        .badge-success { background-color: #dcfce7; color: #166534; }
+        .badge-info { background-color: #dbeafe; color: #1e40af; }
+        .badge-warning { background-color: #fef3c7; color: #92400e; }
+        .badge-danger { background-color: #fee2e2; color: #991b1b; }
+
+        /* Kana Grid */
+        .kana-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        .kana-box {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 12px 8px;
+            text-align: center;
+            transition: transform 0.12s ease, border-color 0.12s ease;
+        }
+        .kana-box:not(.empty):hover { transform: translateY(-2px); border-color: #1d4ed8; }
+        .kana-box.empty { background-color: transparent; border: none; }
+        .kana-char { font-size: 24px; font-weight: 700; color: #162b49; }
+        .kana-romaji { font-size: 13px; color: #64748b; margin-top: 2px; }
+
+        /* Kanji Grid */
+        .kanji-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 12px;
+        }
+        .kanji-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 14px;
+            text-align: center;
+        }
+        .kanji-big { font-size: 36px; font-weight: 700; color: #162b49; margin-bottom: 4px; }
+        .kanji-arti { font-size: 14px; font-weight: 700; color: #1d4ed8; margin-bottom: 6px; }
+        .kanji-read { font-size: 12px; color: #475569; line-height: 1.4; }
+
+        /* Bunpou */
+        .rumus-box {
+            background-color: #eff6ff;
+            border-left: 4px solid #1d4ed8;
+            padding: 10px 12px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #162b49;
+        }
+        .contoh-box {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 10px 12px;
+            border-radius: 6px;
+        }
+
+        /* Flashcard */
+        .flashcard-wrap {
+            max-width: 520px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .flashcard-box {
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 44px 24px;
+            margin: 18px 0;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+            min-height: 230px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+        .flashcard-box:hover { border-color: #1d4ed8; }
+        .flashcard-kanji { font-size: 46px; font-weight: 800; color: #162b49; }
+        .flashcard-hira { font-size: 20px; color: #475569; margin-top: 8px; }
+        .flashcard-arti { font-size: 22px; font-weight: 700; color: #15803d; margin-top: 14px; }
+
+        /* Quiz */
+        .quiz-option {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .quiz-option:hover { border-color: #1d4ed8; background: #eff6ff; }
+        .quiz-option.selected { border-color: #1d4ed8; background: #dbeafe; font-weight: 600; }
+
+        /* Avatars & Users */
+        .avatar-nav {
+            width: 26px; height: 26px; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 12px; font-weight: 700;
+            border: 1.5px solid rgba(255, 255, 255, 0.7);
+            background-color: #1d4ed8; color: #ffffff;
+        }
+        .avatar-sm {
+            width: 34px; height: 34px; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-size: 14px; font-weight: 700;
+            background-color: #1d4ed8; color: #ffffff;
+        }
+        .user-cell { display: flex; align-items: center; gap: 10px; }
+
+        /* Forms & Auth */
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 6px; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1;
+            border-radius: 6px; font-size: 14px; font-family: inherit;
+        }
+        .alert { padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; font-size: 14px; font-weight: 500; }
+        .alert-success { background-color: #dcfce7; color: #166534; border: 1px solid #86efac; }
+        .alert-danger { background-color: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+        .auth-wrapper {
+            min-height: calc(100vh - 60px);
+            display: flex; align-items: center; justify-content: center;
+            padding: 28px 16px;
+            background-color: #0f172a;
+            background-image:
+                radial-gradient(circle at 15% 20%, rgba(225, 29, 72, 0.18) 0%, transparent 42%),
+                radial-gradient(circle at 85% 80%, rgba(37, 99, 235, 0.26) 0%, transparent 45%),
+                linear-gradient(135deg, #0f172a 0%, #162b49 55%, #1e3a8a 100%);
+        }
+        .auth-card {
+            width: 100%; max-width: 440px;
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px; padding: 34px 32px 28px;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.42);
+            position: relative; overflow: hidden;
+        }
+        .auth-card::before {
+            content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+            background: linear-gradient(90deg, #e11d48 0%, #1d4ed8 100%);
+        }
+        .auth-brand { text-align: center; margin-bottom: 20px; }
+        .auth-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 5px 12px; border-radius: 999px;
+            background-color: #eff6ff; color: #1d4ed8;
+            font-size: 12px; font-weight: 700; margin-bottom: 10px; border: 1px solid #dbeafe;
+        }
+        .auth-card h1 { font-size: 26px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
+        .auth-card .subtitle { font-size: 14px; color: #64748b; }
+        .auth-tabs {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+            background-color: #f1f5f9; padding: 5px; border-radius: 12px; margin-bottom: 20px;
+        }
+        .auth-tab {
+            text-align: center; font-size: 14px; font-weight: 600;
+            padding: 9px 12px; border-radius: 8px; color: #475569;
+            background: transparent; border: none; cursor: pointer;
+        }
+        .auth-tab.active {
+            background-color: #ffffff; color: #162b49;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+        }
+        .btn-block { display: block; width: 100%; padding: 12px 18px; font-size: 15px; font-weight: 700; border-radius: 10px; }
+        .btn-guest {
+            display: block; width: 100%; padding: 10px 16px; font-size: 14px; font-weight: 600;
+            text-align: center; color: #162b49; background-color: #f8fafc;
+            border: 1.5px solid #cbd5e1; border-radius: 10px; cursor: pointer; margin-top: 12px;
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+            display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-box {
+            background: #ffffff; border-radius: 12px; padding: 24px;
+            width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed; bottom: 20px; right: 20px;
+            background: #162b49; color: #ffffff; padding: 12px 18px;
+            border-radius: 8px; font-size: 14px; font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            display: none; z-index: 200;
+        }
+
+        .view-section { display: none; }
+        .view-section.active { display: block; }
+
+        @media (max-width: 768px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .kana-grid { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container">
+        <a class="brand" onclick="navigateTo('beranda')"><span class="brand-dot">&#9679;</span> Japan Sekai</a>
+        <ul class="nav-links" id="nav-links">
+            <li><button data-nav="beranda" class="active" onclick="navigateTo('beranda')">Beranda</button></li>
+            <li><button data-nav="kana" onclick="navigateTo('kana')">Kana</button></li>
+            <li><button data-nav="kanji" onclick="navigateTo('kanji')">Kanji N5</button></li>
+            <li><button data-nav="kotoba" onclick="navigateTo('kotoba')">Kotoba</button></li>
+            <li><button data-nav="flashcard" onclick="navigateTo('flashcard')">Flashcard</button></li>
+            <li><button data-nav="bunpou" onclick="navigateTo('bunpou')">Bunpou</button></li>
+            <li><button data-nav="bank-soal" onclick="navigateTo('bank-soal')">Bank Soal</button></li>
+            <li><button data-nav="kuis" onclick="navigateTo('kuis')">Arena Kuis</button></li>
+            <li id="nav-auth-area"></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- BERANDA -->
+<section id="view-beranda" class="view-section active">
+    <main class="container main-content">
+        <div class="hero-header">
+            <div>
+                <h1>Japan Sekai &bull; JLPT N5</h1>
+                <p id="hero-desc"></p>
+            </div>
+            <div class="hero-actions" id="hero-actions"></div>
+        </div>
+
+        <div class="stats-grid" id="beranda-stats"></div>
+
+        <div class="card">
+            <div class="page-header">
+                <h2>Peta Materi Kurikulum JLPT N5</h2>
+                <span class="badge badge-info">Silabus Lengkap</span>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Modul Pelajaran</th>
+                            <th>Cakupan Materi JLPT N5</th>
+                            <th>Akses Cepat</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. Huruf Kana</strong></td>
+                            <td>Hiragana &amp; Katakana (Gojuon, Dakuten, Yoon, dan Katakana Dasar)</td>
+                            <td><button class="btn btn-secondary btn-sm" onclick="navigateTo('kana')">Buka Kana</button></td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. Kanji Wajib N5</strong></td>
+                            <td>Kanji Inti N5 (Onyomi, Kunyomi, serta Arti Bahasa Indonesia)</td>
+                            <td><button class="btn btn-secondary btn-sm" onclick="navigateTo('kanji')">Buka Kanji N5</button></td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Bank Atarashii Kotoba</strong></td>
+                            <td><span id="syllabus-kotoba-count"></span> Kosakata Inti (Kata Benda, Kata Kerja, Kata Sifat, Lainnya) + Kartu Hafalan</td>
+                            <td>
+                                <button class="btn btn-secondary btn-sm" onclick="navigateTo('kotoba')">Daftar Kotoba</button>
+                                <button class="btn btn-primary btn-sm" onclick="navigateTo('flashcard')">Flashcard</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. Pola Kalimat Bunpou</strong></td>
+                            <td><span id="syllabus-bunpou-count"></span> Pola Tata Bahasa Inti N5 lengkap dengan rumus dan contoh kalimat</td>
+                            <td><button class="btn btn-secondary btn-sm" onclick="navigateTo('bunpou')">Buka Bunpou</button></td>
+                        </tr>
+                        <tr>
+                            <td><strong>5. Bank Soal &amp; Simulasi Kuis</strong></td>
+                            <td><span id="syllabus-soal-count"></span> Soal Ujian (Kanji, Kotoba, Partikel, Soal Bintang ★, dan Wacana)</td>
+                            <td>
+                                <button class="btn btn-secondary btn-sm" onclick="navigateTo('bank-soal')">Lihat Soal</button>
+                                <button class="btn btn-primary btn-sm" onclick="navigateTo('kuis')">Mulai Kuis</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="page-header">
+                <h2>Leaderboard Peringkat Pelajar</h2>
+                <button class="btn btn-primary btn-sm" onclick="navigateTo('kuis')">Kejar Poin Kuis</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Peringkat</th>
+                            <th>Nama Pelajar</th>
+                            <th>Username</th>
+                            <th>Jumlah Kuis</th>
+                            <th>Rata-rata</th>
+                            <th>Total Poin</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card" id="riwayat-card" style="display:none;">
+            <div class="page-header">
+                <h2>Riwayat Latihan Terakhir Kamu</h2>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Kategori</th>
+                            <th>Benar</th>
+                            <th>Skor</th>
+                            <th>Waktu</th>
+                        </tr>
+                    </thead>
+                    <tbody id="riwayat-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</section>
+
+<!-- KANA -->
+<section id="view-kana" class="view-section">
+    <main class="container main-content">
+        <div class="page-header">
+            <h1>Huruf Kana (Hiragana &amp; Katakana)</h1>
+            <div class="tab-group" style="margin-bottom:0;">
+                <button class="btn btn-primary btn-sm" id="btn-tab-hira" onclick="switchKanaTab('hiragana')">Hiragana</button>
+                <button class="btn btn-secondary btn-sm" id="btn-tab-kata" onclick="switchKanaTab('katakana')">Katakana</button>
+            </div>
+        </div>
+        <div class="card">
+            <h2 style="font-size:16px; margin-bottom:12px; color:#162b49;">Gojuon (Huruf Dasar)</h2>
+            <div class="kana-grid" id="kana-gojuon-grid"></div>
+            <h2 style="font-size:16px; margin-bottom:12px; color:#162b49;">Dakuten &amp; Handakuten</h2>
+            <div class="kana-grid" id="kana-dakuten-grid"></div>
+        </div>
+    </main>
+</section>
+
+<!-- KANJI -->
+<section id="view-kanji" class="view-section">
+    <main class="container main-content">
+        <div class="page-header">
+            <h1>Kanji Wajib JLPT N5</h1>
+        </div>
+        <div class="card">
+            <div class="filter-bar">
+                <input type="text" id="kanji-search" placeholder="Cari kanji, bacaan, atau arti..." oninput="renderKanji()">
+            </div>
+            <div class="kanji-grid" id="kanji-grid"></div>
+        </div>
+    </main>
+</section>
+
+<!-- KOTOBA -->
+<section id="view-kotoba" class="view-section">
+    <main class="container main-content">
+        <div class="page-header">
+            <h1>Bank Atarashii Kotoba</h1>
+            <button class="btn btn-primary" onclick="openKotobaModal()">+ Tambah Kotoba</button>
+        </div>
+        <div class="card">
+            <div class="filter-bar">
+                <input type="text" id="kotoba-search" placeholder="Cari kanji, hiragana, atau arti..." oninput="renderKotoba()">
+                <select id="kotoba-kategori" onchange="renderKotoba()">
+                    <option value="">Semua Kategori</option>
+                    <option value="Kata Benda">Kata Benda</option>
+                    <option value="Kata Kerja">Kata Kerja</option>
+                    <option value="Kata Sifat">Kata Sifat</option>
+                    <option value="Lainnya">Lainnya</option>
+                </select>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Kanji</th>
+                            <th>Hiragana / Katakana</th>
+                            <th>Arti</th>
+                            <th>Kategori</th>
+                            <th>Status Hafal</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="kotoba-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</section>
+
+<!-- FLASHCARD -->
+<section id="view-flashcard" class="view-section">
+    <main class="container main-content">
+        <div class="page-header">
+            <h1>Mode Flashcard Kotoba</h1>
+            <select id="fc-filter" onchange="initFlashcards()" style="padding:8px 12px; border-radius:6px; border:1px solid #cbd5e1;">
+                <option value="semua">Semua Kotoba</option>
+                <option value="belum">Belum Dihafal</option>
+                <option value="Kata Benda">Kata Benda</option>
+                <option value="Kata Kerja">Kata Kerja</option>
+                <option value="Kata Sifat">Kata Sifat</option>
+            </select>
+        </div>
+        <div class="card flashcard-wrap">
+            <div id="fc-counter" style="font-size:13px; color:#64748b; font-weight:600;"></div>
+            <div class="flashcard-box" onclick="flipFlashcard()">
+                <div class="flashcard-kanji" id="fc-kanji"></div>
+                <div class="flashcard-hira" id="fc-hira" style="display:none;"></div>
+                <div class="flashcard-arti" id="fc-arti" style="display:none;"></div>
+                <div id="fc-hint" style="font-size:12px; color:#94a3b8; margin-top:16px;">Klik kartu untuk melihat bacaan &amp; arti</div>
+            </div>
+            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+                <button class="btn btn-secondary" onclick="prevFlashcard()">&larr; Sebelumnya</button>
+                <button class="btn btn-success" id="fc-toggle-hafal" onclick="toggleFlashcardHafal()">Tandai Hafal</button>
+                <button class="btn btn-primary" onclick="nextFlashcard()">Berikutnya &rarr;</button>
+            </div>
+        </div>
+    </main>
+</section>
+
+<!-- BUNPOU -->
+<section id="view-bunpou" class="view-section">
+    <main class="container main-content">
+        <div class="page-header">
+            <h1>Catatan Pola Kalimat (Bunpou)</h1>
+            <button class="btn btn-primary" onclick="openBunpouModal()">+ Tambah Pola Kalimat</button>
+        </div>
+        <div class="card">
+            <div class="filter-bar" style="margin-bottom:0;">
+                <input type="text" id="bunpou-search" placeholder="Cari pola kalimat, rumus, atau contoh..." oninput="renderBunpou()">
+                <select id="bunpou-level" onchange="renderBunpou()">
+                    <option value="">Semua Level</option>
+                    <option value="N5">JLPT N5</option>
+                    <option value="N4">JLPT N4</option>
+                </select>
+            </div>
+        </div>
+        <div id="bunpou-list"></div>
+    </main>
+</section>
+
+<!-- BANK SOAL -->
+<section id="view-bank-soal" class="view-section">
+    <main class="container main-content">
+        <div class="page-header">
+            <h1>Bank Soal Latihan</h1>
+            <button class="btn btn-primary" onclick="openSoalModal()">+ Sumbang Soal</button>
+        </div>
+        <div class="card">
+            <div class="filter-bar">
+                <input type="text" id="soal-search" placeholder="Cari pertanyaan atau topik..." oninput="renderBankSoal()">
+                <select id="soal-kategori" onchange="renderBankSoal()">
+                    <option value="">Semua Kategori</option>
+                    <option value="Bunpou">Bunpou</option>
+                    <option value="Kotoba">Kotoba</option>
+                </select>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Kategori</th>
+                            <th>Topik</th>
+                            <th>Pertanyaan</th>
+                            <th>Kunci</th>
+                            <th>Penyumbang</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="soal-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</section>
+
+<!-- ARENA KUIS -->
+<section id="view-kuis" class="view-section">
+    <main class="container main-content">
+        <div class="page-header">
+            <h1>Arena Kuis JLPT N5</h1>
+        </div>
+        <div class="card" id="kuis-setup">
+            <h2 style="font-size:18px; color:#162b49; margin-bottom:14px;">Pengaturan Latihan Kuis</h2>
+            <div class="form-group">
+                <label>Kategori Soal</label>
+                <select id="kuis-kat">
+                    <option value="Semua">Campuran (Bunpou &amp; Kotoba)</option>
+                    <option value="Bunpou">Khusus Bunpou</option>
+                    <option value="Kotoba">Khusus Kotoba &amp; Kanji</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Jumlah Soal</label>
+                <select id="kuis-jml">
+                    <option value="5">5 Soal (Cepat)</option>
+                    <option value="10" selected>10 Soal (Standar)</option>
+                    <option value="20">20 Soal (Simulasi)</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" onclick="startQuiz()">Mulai Kuis Sekarang</button>
+        </div>
+
+        <div class="card" id="kuis-play" style="display:none;">
+            <div class="page-header" style="margin-bottom:12px;">
+                <span class="badge badge-info" id="kuis-progress"></span>
+                <span class="badge badge-warning" id="kuis-topic"></span>
+            </div>
+            <div class="jp-text" id="kuis-question" style="font-size:18px; font-weight:600; margin-bottom:18px;"></div>
+            <div id="kuis-options"></div>
+            <div style="display:flex; justify-content:space-between; margin-top:16px;">
+                <button class="btn btn-secondary" onclick="prevQuizQuestion()">&larr; Sebelumnya</button>
+                <button class="btn btn-primary" id="kuis-next-btn" onclick="nextQuizQuestion()">Lanjut &rarr;</button>
+            </div>
+        </div>
+
+        <div class="card" id="kuis-result" style="display:none;"></div>
+    </main>
+</section>
+
+<!-- AUTH (LOGIN & REGISTER) -->
+<section id="view-auth" class="view-section">
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-brand">
+                <span class="auth-badge"><span style="color:#e11d48;">&#9679;</span> 日本世界 &bull; Ekskul Bahasa Jepang</span>
+                <h1>Japan Sekai</h1>
+                <p class="subtitle">Masuk atau daftar untuk menyimpan progres hafalan, riwayat kuis, dan leaderboard.</p>
+            </div>
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="tab-login" onclick="switchAuthMode('login')">Masuk</button>
+                <button class="auth-tab" id="tab-register" onclick="switchAuthMode('register')">Daftar Akun</button>
+            </div>
+            <div id="auth-alert"></div>
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Username atau Nama</label>
+                    <input type="text" id="login-username" placeholder="Contoh: elang_jp" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" placeholder="Masukkan password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Masuk ke Ekskul</button>
+            </form>
+            <form id="register-form" style="display:none;" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>Nama Lengkap / Panggilan</label>
+                    <input type="text" id="reg-nama" placeholder="Contoh: Elang" required>
+                </div>
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="reg-username" placeholder="Huruf kecil/angka/underscore (3-20)" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="reg-password" placeholder="Minimal 5 karakter" required>
+                </div>
+                <div class="form-group">
+                    <label>Ulangi Password</label>
+                    <input type="password" id="reg-konfirmasi" placeholder="Ketik ulang password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Daftar Sekarang</button>
+            </form>
+            <button class="btn-guest" onclick="navigateTo('beranda')">Jelajahi Materi Tanpa Login (Tamu)</button>
+        </div>
+    </div>
+</section>
+
+<!-- MODALS FOR ADD/EDIT -->
+<div class="modal-backdrop" id="modal-kotoba">
+    <div class="modal-box">
+        <div class="page-header">
+            <h2 id="modal-kotoba-title">Tambah Kotoba</h2>
+            <button class="btn btn-secondary btn-sm" onclick="closeModal('modal-kotoba')">Tutup</button>
+        </div>
+        <form onsubmit="saveKotoba(event)">
+            <input type="hidden" id="edit-kotoba-id">
+            <div class="form-group"><label>Kanji</label><input type="text" id="form-kotoba-kanji" placeholder="Opsional, contoh: 本"></div>
+            <div class="form-group"><label>Hiragana / Katakana</label><input type="text" id="form-kotoba-hira" required placeholder="Contoh: ほん"></div>
+            <div class="form-group"><label>Arti Bahasa Indonesia</label><input type="text" id="form-kotoba-arti" required placeholder="Contoh: Buku"></div>
+            <div class="form-group">
+                <label>Kategori</label>
+                <select id="form-kotoba-kat" required>
+                    <option value="Kata Benda">Kata Benda</option>
+                    <option value="Kata Kerja">Kata Kerja</option>
+                    <option value="Kata Sifat">Kata Sifat</option>
+                    <option value="Lainnya">Lainnya</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Simpan Kotoba</button>
+        </form>
+    </div>
+</div>
+
+<div class="modal-backdrop" id="modal-bunpou">
+    <div class="modal-box">
+        <div class="page-header">
+            <h2 id="modal-bunpou-title">Tambah Pola Kalimat</h2>
+            <button class="btn btn-secondary btn-sm" onclick="closeModal('modal-bunpou')">Tutup</button>
+        </div>
+        <form onsubmit="saveBunpou(event)">
+            <input type="hidden" id="edit-bunpou-id">
+            <div class="form-group">
+                <label>Level JLPT</label>
+                <select id="form-bunpou-level">
+                    <option value="N5">JLPT N5</option>
+                    <option value="N4">JLPT N4</option>
+                </select>
+            </div>
+            <div class="form-group"><label>Judul Pola Kalimat</label><input type="text" id="form-bunpou-judul" required></div>
+            <div class="form-group"><label>Rumus Sambungan</label><input type="text" id="form-bunpou-rumus" required></div>
+            <div class="form-group"><label>Penjelasan</label><textarea id="form-bunpou-penjelasan" rows="3" required></textarea></div>
+            <div class="form-group"><label>Contoh Kalimat (Jepang)</label><input type="text" id="form-bunpou-jp" required></div>
+            <div class="form-group"><label>Arti Contoh Kalimat (Indonesia)</label><input type="text" id="form-bunpou-id" required></div>
+            <button type="submit" class="btn btn-primary">Simpan Pola Kalimat</button>
+        </form>
+    </div>
+</div>
+
+<div class="modal-backdrop" id="modal-soal">
+    <div class="modal-box">
+        <div class="page-header">
+            <h2 id="modal-soal-title">Sumbang Soal Latihan</h2>
+            <button class="btn btn-secondary btn-sm" onclick="closeModal('modal-soal')">Tutup</button>
+        </div>
+        <form onsubmit="saveSoal(event)">
+            <input type="hidden" id="edit-soal-id">
+            <div class="form-group">
+                <label>Kategori</label>
+                <select id="form-soal-kat" required>
+                    <option value="Bunpou">Bunpou (Tata Bahasa)</option>
+                    <option value="Kotoba">Kotoba (Kosakata / Kanji)</option>
+                </select>
+            </div>
+            <div class="form-group"><label>Topik Materi</label><input type="text" id="form-soal-materi" required></div>
+            <div class="form-group"><label>Pertanyaan</label><textarea id="form-soal-tanya" rows="3" required></textarea></div>
+            <div class="form-group"><label>Opsi A</label><input type="text" id="form-soal-a" required></div>
+            <div class="form-group"><label>Opsi B</label><input type="text" id="form-soal-b" required></div>
+            <div class="form-group"><label>Opsi C</label><input type="text" id="form-soal-c" required></div>
+            <div class="form-group"><label>Opsi D</label><input type="text" id="form-soal-d" required></div>
+            <div class="form-group">
+                <label>Kunci Jawaban</label>
+                <select id="form-soal-kunci" required>
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                    <option value="C">C</option>
+                    <option value="D">D</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Simpan Soal</button>
+        </form>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const BASE_KOTOBA = [{"id": 1, "kanji": "私", "hiragana": "わたし", "arti": "Saya", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 2, "kanji": "あなた", "hiragana": "あなた", "arti": "Anda / Kamu", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 3, "kanji": "先生", "hiragana": "せんせい", "arti": "Guru / Pengajar", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 4, "kanji": "教師", "hiragana": "きょうし", "arti": "Guru (profesi sendiri)", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 5, "kanji": "学生", "hiragana": "がくせい", "arti": "Pelajar / Mahasiswa", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 6, "kanji": "会社員", "hiragana": "かいしゃいん", "arti": "Karyawan perusahaan", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 7, "kanji": "社員", "hiragana": "しゃいん", "arti": "Pegawai perusahaan", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 8, "kanji": "銀行員", "hiragana": "ぎんこういん", "arti": "Pegawai bank", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 9, "kanji": "医者", "hiragana": "いしゃ", "arti": "Dokter", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 10, "kanji": "大学", "hiragana": "だいがく", "arti": "Universitas", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 11, "kanji": "高校", "hiragana": "こうこう", "arti": "SMA", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 12, "kanji": "学校", "hiragana": "がっこう", "arti": "Sekolah", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 13, "kanji": "病院", "hiragana": "びょういん", "arti": "Rumah sakit", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 14, "kanji": "図書館", "hiragana": "としょかん", "arti": "Perpustakaan", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 15, "kanji": "郵便局", "hiragana": "ゆうびんきょく", "arti": "Kantor pos", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 16, "kanji": "銀行", "hiragana": "ぎんこう", "arti": "Bank", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 17, "kanji": "美術館", "hiragana": "びじゅつかん", "arti": "Museum seni", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 18, "kanji": "映画館", "hiragana": "えいがかん", "arti": "Bioskop", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 19, "kanji": "駅", "hiragana": "えき", "arti": "Stasiun", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 20, "kanji": "空港", "hiragana": "くうこう", "arti": "Bandara", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 21, "kanji": "教室", "hiragana": "きょうしつ", "arti": "Ruang kelas", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 22, "kanji": "食堂", "hiragana": "しょくどう", "arti": "Kantin / Ruang makan", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 23, "kanji": "事務所", "hiragana": "じむしょ", "arti": "Kantor administrasi", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 24, "kanji": "会議室", "hiragana": "かいぎしつ", "arti": "Ruang rapat", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 25, "kanji": "受付", "hiragana": "うけつけ", "arti": "Meja resepsionis", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 26, "kanji": "部屋", "hiragana": "へや", "arti": "Kamar / Ruangan", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 27, "kanji": "庭", "hiragana": "にわ", "arti": "Halaman / Taman rumah", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 28, "kanji": "玄関", "hiragana": "げんかん", "arti": "Pintu masuk rumah (Genkan)", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 29, "kanji": "台所", "hiragana": "だいどころ", "arti": "Dapur", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 30, "kanji": "お風呂", "hiragana": "おふろ", "arti": "Kamar mandi / Bak mandi", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 31, "kanji": "本", "hiragana": "ほん", "arti": "Buku", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 32, "kanji": "辞書", "hiragana": "じしょ", "arti": "Kamus", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 33, "kanji": "雑誌", "hiragana": "ざっし", "arti": "Majalah", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 34, "kanji": "新聞", "hiragana": "しんぶん", "arti": "Koran", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 35, "kanji": "ノート", "hiragana": "ノート", "arti": "Buku catatan", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 36, "kanji": "手帳", "hiragana": "てちょう", "arti": "Buku agenda saku", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 37, "kanji": "名刺", "hiragana": "めいし", "arti": "Kartu nama", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 38, "kanji": "鉛筆", "hiragana": "えんぴつ", "arti": "Pensil", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 39, "kanji": "時計", "hiragana": "とけい", "arti": "Jam tangan / Jam dinding", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 40, "kanji": "傘", "hiragana": "かさ", "arti": "Payung", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 41, "kanji": "鞄", "hiragana": "かばん", "arti": "Tas", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 42, "kanji": "靴", "hiragana": "くつ", "arti": "Sepatu", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 43, "kanji": "靴下", "hiragana": "くつした", "arti": "Kaus kaki", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 44, "kanji": "眼鏡", "hiragana": "めがね", "arti": "Kacamata", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 45, "kanji": "帽子", "hiragana": "ぼうし", "arti": "Topi", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 46, "kanji": "洋服", "hiragana": "ようふく", "arti": "Pakaian gaya Barat", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 47, "kanji": "着物", "hiragana": "きもの", "arti": "Kimono (pakaian tradisional)", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 48, "kanji": "鍵", "hiragana": "かぎ", "arti": "Kunci", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 49, "kanji": "机", "hiragana": "つくえ", "arti": "Meja tulis", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 50, "kanji": "椅子", "hiragana": "いす", "arti": "Kursi", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 51, "kanji": "冷蔵庫", "hiragana": "れいぞうこ", "arti": "Kulkas", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 52, "kanji": "自転車", "hiragana": "じてんしゃ", "arti": "Sepeda", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 53, "kanji": "自動車", "hiragana": "じどうしゃ", "arti": "Mobil", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 54, "kanji": "電車", "hiragana": "でんしゃ", "arti": "Kereta listrik", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 55, "kanji": "地下鉄", "hiragana": "ちかてつ", "arti": "Kereta bawah tanah", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 56, "kanji": "新幹線", "hiragana": "しんかんせん", "arti": "Kereta cepat Shinkansen", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 57, "kanji": "飛行機", "hiragana": "ひこうき", "arti": "Pesawat terbang", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 58, "kanji": "船", "hiragana": "ふね", "arti": "Kapal laut", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 59, "kanji": "切符", "hiragana": "きっぷ", "arti": "Tiket / Karcis", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 60, "kanji": "手紙", "hiragana": "てがみ", "arti": "Surat", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 61, "kanji": "切手", "hiragana": "きって", "arti": "Prangko", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 62, "kanji": "封筒", "hiragana": "ふうとう", "arti": "Amplop", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 63, "kanji": "荷物", "hiragana": "にもつ", "arti": "Barang bawaan / Paket", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 64, "kanji": "お金", "hiragana": "おかね", "arti": "Uang", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 65, "kanji": "財布", "hiragana": "さいふ", "arti": "Dompet", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 66, "kanji": "食べ物", "hiragana": "たべもの", "arti": "Makanan", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 67, "kanji": "飲み物", "hiragana": "のみもの", "arti": "Minuman", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 68, "kanji": "果物", "hiragana": "くだもの", "arti": "Buah-buahan", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 69, "kanji": "野菜", "hiragana": "やさい", "arti": "Sayuran", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 70, "kanji": "肉", "hiragana": "にく", "arti": "Daging", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 71, "kanji": "魚", "hiragana": "さかな", "arti": "Ikan", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 72, "kanji": "卵", "hiragana": "たまご", "arti": "Telur", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 73, "kanji": "牛乳", "hiragana": "ぎゅうにゅう", "arti": "Susu sapi", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 74, "kanji": "お茶", "hiragana": "おちゃ", "arti": "Teh hijau / Teh Jepang", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 75, "kanji": "紅茶", "hiragana": "こうちゃ", "arti": "Teh hitam", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 76, "kanji": "水", "hiragana": "みず", "arti": "Air putih", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 77, "kanji": "お酒", "hiragana": "おさけ", "arti": "Minuman keras / Sake", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 78, "kanji": "朝ご飯", "hiragana": "あさごはん", "arti": "Sarapan pagi", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 79, "kanji": "昼ご飯", "hiragana": "ひるごはん", "arti": "Makan siang", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 80, "kanji": "晩ご飯", "hiragana": "ばんごはん", "arti": "Makan malam", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 81, "kanji": "家族", "hiragana": "かぞく", "arti": "Keluarga", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 82, "kanji": "両親", "hiragana": "りょうしん", "arti": "Kedua orang tua", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 83, "kanji": "父", "hiragana": "ちち", "arti": "Ayah (sendiri)", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 84, "kanji": "お父さん", "hiragana": "おとうさん", "arti": "Ayah (orang lain / panggilan)", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 85, "kanji": "母", "hiragana": "はは", "arti": "Ibu (sendiri)", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 86, "kanji": "お母さん", "hiragana": "おかあさん", "arti": "Ibu (orang lain / panggilan)", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 87, "kanji": "兄", "hiragana": "あに", "arti": "Kakak laki-laki (sendiri)", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 88, "kanji": "お兄さん", "hiragana": "おにいさん", "arti": "Kakak laki-laki (orang lain)", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 89, "kanji": "姉", "hiragana": "あね", "arti": "Kakak perempuan (sendiri)", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 90, "kanji": "お姉さん", "hiragana": "おねえさん", "arti": "Kakak perempuan (orang lain)", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 91, "kanji": "弟", "hiragana": "おとうと", "arti": "Adik laki-laki", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 92, "kanji": "妹", "hiragana": "いもうと", "arti": "Adik perempuan", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 93, "kanji": "友達", "hiragana": "ともだち", "arti": "Teman", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 94, "kanji": "外国人", "hiragana": "がいこくじん", "arti": "Orang asing", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 95, "kanji": "留学生", "hiragana": "りゅうがくせい", "arti": "Pelajar asing", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 96, "kanji": "天気", "hiragana": "てんき", "arti": "Cuaca", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 97, "kanji": "雨", "hiragana": "あめ", "arti": "Hujan", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 98, "kanji": "雪", "hiragana": "ゆき", "arti": "Salju", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 99, "kanji": "風", "hiragana": "かぜ", "arti": "Angin", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 100, "kanji": "空", "hiragana": "そら", "arti": "Langit", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 101, "kanji": "海", "hiragana": "うみ", "arti": "Laut / Pantai", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 102, "kanji": "山", "hiragana": "やま", "arti": "Gunung", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 103, "kanji": "川", "hiragana": "かわ", "arti": "Sungai", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 104, "kanji": "花", "hiragana": "はな", "arti": "Bunga", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 105, "kanji": "木", "hiragana": "き", "arti": "Pohon / Kayu", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 106, "kanji": "動物", "hiragana": "どうぶつ", "arti": "Hewan / Binatang", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 107, "kanji": "犬", "hiragana": "いぬ", "arti": "Anjing", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 108, "kanji": "猫", "hiragana": "ねこ", "arti": "Kucing", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 109, "kanji": "鳥", "hiragana": "とり", "arti": "Burung", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 110, "kanji": "宿題", "hiragana": "しゅくだい", "arti": "Pekerjaan rumah (PR)", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 111, "kanji": "試験", "hiragana": "しけん", "arti": "Ujian", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 112, "kanji": "質問", "hiragana": "しつもん", "arti": "Pertanyaan", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 113, "kanji": "答え", "hiragana": "こたえ", "arti": "Jawaban", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 114, "kanji": "意味", "hiragana": "いみ", "arti": "Arti / Makna", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 115, "kanji": "電話", "hiragana": "でんわ", "arti": "Telepon", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 116, "kanji": "電気", "hiragana": "でんき", "arti": "Listrik / Lampu", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 117, "kanji": "時間", "hiragana": "じかん", "arti": "Waktu / Durasi jam", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 118, "kanji": "今朝", "hiragana": "けさ", "arti": "Tadi pagi", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 119, "kanji": "今晩", "hiragana": "こんばん", "arti": "Malam ini", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 120, "kanji": "昨日", "hiragana": "きのう", "arti": "Kemarin", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 121, "kanji": "今日", "hiragana": "きょう", "arti": "Hari ini", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 122, "kanji": "明日", "hiragana": "あした", "arti": "Besok", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 123, "kanji": "明後日", "hiragana": "あさって", "arti": "Lusa", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 124, "kanji": "一昨日", "hiragana": "おととい", "arti": "Kemarin lusa", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 125, "kanji": "先週", "hiragana": "せんしゅう", "arti": "Minggu lalu", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 126, "kanji": "今週", "hiragana": "こんしゅう", "arti": "Minggu ini", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 127, "kanji": "来週", "hiragana": "らいしゅう", "arti": "Minggu depan", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 128, "kanji": "先月", "hiragana": "せんげつ", "arti": "Bulan lalu", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 129, "kanji": "今月", "hiragana": "こんげつ", "arti": "Bulan ini", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 130, "kanji": "来月", "hiragana": "らいげつ", "arti": "Bulan depan", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 131, "kanji": "去年", "hiragana": "きょねん", "arti": "Tahun lalu", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 132, "kanji": "今年", "hiragana": "ことし", "arti": "Tahun ini", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 133, "kanji": "来年", "hiragana": "らいねん", "arti": "Tahun depan", "kategori": "Kata Benda", "author": "Sistem"}, {"id": 134, "kanji": "行く", "hiragana": "いく", "arti": "Pergi (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 135, "kanji": "来る", "hiragana": "くる", "arti": "Datang (Gol. 3)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 136, "kanji": "帰る", "hiragana": "かえる", "arti": "Pulang (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 137, "kanji": "起きる", "hiragana": "おきる", "arti": "Bangun tidur (Gol. 2)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 138, "kanji": "寝る", "hiragana": "ねる", "arti": "Tidur (Gol. 2)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 139, "kanji": "働く", "hiragana": "はたらく", "arti": "Bekerja (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 140, "kanji": "休む", "hiragana": "やすむ", "arti": "Beristirahat / Libur (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 141, "kanji": "勉強する", "hiragana": "べんきょうする", "arti": "Belajar (Gol. 3)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 142, "kanji": "終わる", "hiragana": "おわる", "arti": "Selesai (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 143, "kanji": "始まる", "hiragana": "はじまる", "arti": "Mulai (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 144, "kanji": "食べる", "hiragana": "たべる", "arti": "Makan (Gol. 2)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 145, "kanji": "飲む", "hiragana": "のむ", "arti": "Minum (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 146, "kanji": "吸う", "hiragana": "すう", "arti": "Menghisap / Merokok (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 147, "kanji": "見る", "hiragana": "みる", "arti": "Melihat / Menonton (Gol. 2)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 148, "kanji": "聞く", "hiragana": "きく", "arti": "Mendengar / Bertanya (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 149, "kanji": "読む", "hiragana": "よむ", "arti": "Membaca (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 150, "kanji": "書く", "hiragana": "かく", "arti": "Menulis (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 151, "kanji": "話す", "hiragana": "はなす", "arti": "Berbicara (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 152, "kanji": "言う", "hiragana": "いう", "arti": "Berkata (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 153, "kanji": "買う", "hiragana": "かう", "arti": "Membeli (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 154, "kanji": "売る", "hiragana": "うる", "arti": "Menjual (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 155, "kanji": "撮る", "hiragana": "とる", "arti": "Mengambil foto (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 156, "kanji": "会う", "hiragana": "あう", "arti": "Bertemu (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 157, "kanji": "切る", "hiragana": "きる", "arti": "Memotong (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 158, "kanji": "送る", "hiragana": "おくる", "arti": "Mengirim (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 159, "kanji": "あげる", "hiragana": "あげる", "arti": "Memberi (Gol. 2)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 160, "kanji": "もらう", "hiragana": "もらう", "arti": "Menerima (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 161, "kanji": "貸す", "hiragana": "かす", "arti": "Meminjamkan (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 162, "kanji": "借りる", "hiragana": "かりる", "arti": "Meminjam (Gol. 2)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 163, "kanji": "教える", "hiragana": "おしえる", "arti": "Mengajar / Memberi tahu (Gol. 2)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 164, "kanji": "習う", "hiragana": "ならう", "arti": "Belajar dari orang lain (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 165, "kanji": "かける", "hiragana": "かける", "arti": "Menelepon / Memakai kacamata (Gol. 2)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 166, "kanji": "分かる", "hiragana": "わかる", "arti": "Mengerti / Paham (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 167, "kanji": "ある", "hiragana": "ある", "arti": "Ada benda mati (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 168, "kanji": "いる", "hiragana": "いる", "arti": "Ada makhluk hidup (Gol. 2)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 169, "kanji": "遊ぶ", "hiragana": "あそぶ", "arti": "Bermain (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 170, "kanji": "泳ぐ", "hiragana": "およぐ", "arti": "Berenang (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 171, "kanji": "迎える", "hiragana": "むかえる", "arti": "Menjemput (Gol. 2)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 172, "kanji": "疲れる", "hiragana": "つかれる", "arti": "Lelah (Gol. 2)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 173, "kanji": "出す", "hiragana": "だす", "arti": "Mengeluarkan / Mengirim surat (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 174, "kanji": "入る", "hiragana": "はいる", "arti": "Masuk (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 175, "kanji": "出る", "hiragana": "でる", "arti": "Keluar (Gol. 2)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 176, "kanji": "結婚する", "hiragana": "けっこんする", "arti": "Menikah (Gol. 3)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 177, "kanji": "買い物する", "hiragana": "かいものする", "arti": "Berbelanja (Gol. 3)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 178, "kanji": "散歩する", "hiragana": "さんぽする", "arti": "Jalan-jalan santai (Gol. 3)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 179, "kanji": "つける", "hiragana": "つける", "arti": "Menyalakan lampu/AC (Gol. 2)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 180, "kanji": "消す", "hiragana": "けす", "arti": "Mematikan / Menghapus (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 181, "kanji": "開ける", "hiragana": "あける", "arti": "Membuka (Gol. 2)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 182, "kanji": "閉める", "hiragana": "しめる", "arti": "Menutup (Gol. 2)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 183, "kanji": "急ぐ", "hiragana": "いそぐ", "arti": "Buru-buru (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 184, "kanji": "待つ", "hiragana": "まつ", "arti": "Menunggu (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 185, "kanji": "止める", "hiragana": "とめる", "arti": "Menghentikan / Memarkir (Gol. 2)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 186, "kanji": "曲がる", "hiragana": "まがる", "arti": "Berbelok (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 187, "kanji": "持つ", "hiragana": "もつ", "arti": "Membawa / Memegang (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 188, "kanji": "取る", "hiragana": "とる", "arti": "Mengambil (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 189, "kanji": "手伝う", "hiragana": "てつだう", "arti": "Membantu (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 190, "kanji": "呼ぶ", "hiragana": "よぶ", "arti": "Memanggil (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 191, "kanji": "見せる", "hiragana": "みせる", "arti": "Memperlihatkan (Gol. 2)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 192, "kanji": "降る", "hiragana": "ふる", "arti": "Turun hujan/salju (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 193, "kanji": "乗る", "hiragana": "のる", "arti": "Naik kendaraan (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 194, "kanji": "降りる", "hiragana": "おりる", "arti": "Turun kendaraan (Gol. 2)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 195, "kanji": "乗り換える", "hiragana": "のりかえる", "arti": "Ganti kendaraan / Transit (Gol. 2)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 196, "kanji": "浴びる", "hiragana": "あびる", "arti": "Mandi shower (Gol. 2)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 197, "kanji": "入れる", "hiragana": "いれる", "arti": "Memasukkan (Gol. 2)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 198, "kanji": "覚える", "hiragana": "おぼえる", "arti": "Mengingat / Menghafal (Gol. 2)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 199, "kanji": "忘れる", "hiragana": "わすれる", "arti": "Lupa (Gol. 2)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 200, "kanji": "なくす", "hiragana": "なくす", "arti": "Kehilangan (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 201, "kanji": "払う", "hiragana": "はらう", "arti": "Membayar (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 202, "kanji": "返す", "hiragana": "かえす", "arti": "Mengembalikan (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 203, "kanji": "出かける", "hiragana": "でかける", "arti": "Pergi keluar rumah (Gol. 2)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 204, "kanji": "脱ぐ", "hiragana": "ぬぐ", "arti": "Melepas pakaian/sepatu (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 205, "kanji": "着る", "hiragana": "きる", "arti": "Memakai baju atasan (Gol. 2)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 206, "kanji": "履く", "hiragana": "はく", "arti": "Memakai celana/sepatu (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 207, "kanji": "被る", "hiragana": "かぶる", "arti": "Memakai topi (Gol. 1)", "kategori": "Kata Kerja", "author": "Sistem"}, {"id": 208, "kanji": "大きい", "hiragana": "おおきい", "arti": "Besar (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 209, "kanji": "小さい", "hiragana": "ちいさい", "arti": "Kecil (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 210, "kanji": "新しい", "hiragana": "あたらしい", "arti": "Baru (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 211, "kanji": "古い", "hiragana": "ふるい", "arti": "Lama / Tua benda (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 212, "kanji": "いい", "hiragana": "いい", "arti": "Bagus / Baik (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 213, "kanji": "悪い", "hiragana": "わるい", "arti": "Buruk / Jelek (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 214, "kanji": "暑い", "hiragana": "あつい", "arti": "Panas cuaca (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 215, "kanji": "熱い", "hiragana": "あつい", "arti": "Panas benda/air (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 216, "kanji": "寒い", "hiragana": "さむい", "arti": "Dingin cuaca (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 217, "kanji": "冷たい", "hiragana": "つめたい", "arti": "Dingin benda/air (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 218, "kanji": "難しい", "hiragana": "むずかしい", "arti": "Sulit (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 219, "kanji": "易しい", "hiragana": "やさしい", "arti": "Mudah / Gampang (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 220, "kanji": "高い", "hiragana": "たかい", "arti": "Mahal / Tinggi (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 221, "kanji": "安い", "hiragana": "やすい", "arti": "Murah (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 222, "kanji": "低い", "hiragana": "ひくい", "arti": "Rendah (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 223, "kanji": "面白い", "hiragana": "おもしろい", "arti": "Menarik / Lucu (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 224, "kanji": "つまらない", "hiragana": "つまらない", "arti": "Membosankan (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 225, "kanji": "美味しい", "hiragana": "おいしい", "arti": "Enak / Lezat (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 226, "kanji": "不味い", "hiragana": "まずい", "arti": "Tidak enak (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 227, "kanji": "忙しい", "hiragana": "いそがしい", "arti": "Sibuk (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 228, "kanji": "楽しい", "hiragana": "たのしい", "arti": "Menyenangkan (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 229, "kanji": "白い", "hiragana": "しろい", "arti": "Putih (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 230, "kanji": "黒い", "hiragana": "くろい", "arti": "Hitam (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 231, "kanji": "赤い", "hiragana": "あかい", "arti": "Merah (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 232, "kanji": "青い", "hiragana": "あおい", "arti": "Biru (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 233, "kanji": "近い", "hiragana": "ちかい", "arti": "Dekat (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 234, "kanji": "遠い", "hiragana": "とおい", "arti": "Jauh (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 235, "kanji": "速い", "hiragana": "はやい", "arti": "Cepat kecepatan (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 236, "kanji": "早い", "hiragana": "はやい", "arti": "Cepat waktu / Awal (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 237, "kanji": "遅い", "hiragana": "おそい", "arti": "Lambat / Terlambat (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 238, "kanji": "多い", "hiragana": "おおい", "arti": "Banyak (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 239, "kanji": "少ない", "hiragana": "すくない", "arti": "Sedikit (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 240, "kanji": "暖かい", "hiragana": "あたたかい", "arti": "Hangat (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 241, "kanji": "涼しい", "hiragana": "すずしい", "arti": "Sejuk (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 242, "kanji": "甘い", "hiragana": "あまい", "arti": "Manis (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 243, "kanji": "辛い", "hiragana": "からい", "arti": "Pedas (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 244, "kanji": "重い", "hiragana": "おもい", "arti": "Berat (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 245, "kanji": "軽い", "hiragana": "かるい", "arti": "Ringan (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 246, "kanji": "広い", "hiragana": "ひろい", "arti": "Luas (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 247, "kanji": "狭い", "hiragana": "せまい", "arti": "Sempit (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 248, "kanji": "危ない", "hiragana": "あぶない", "arti": "Berbahaya (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 249, "kanji": "若い", "hiragana": "わかい", "arti": "Muda (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 250, "kanji": "長い", "hiragana": "ながい", "arti": "Panjang (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 251, "kanji": "短い", "hiragana": "みじかい", "arti": "Pendek (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 252, "kanji": "明るい", "hiragana": "あかるい", "arti": "Terang / Ceria (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 253, "kanji": "暗い", "hiragana": "くらい", "arti": "Gelap (KS-i)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 254, "kanji": "ハンサム", "hiragana": "ハンサム", "arti": "Tampan (KS-na)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 255, "kanji": "綺麗", "hiragana": "きれい", "arti": "Cantik / Bersih (KS-na)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 256, "kanji": "静か", "hiragana": "しずか", "arti": "Tenang / Sepi (KS-na)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 257, "kanji": "賑やか", "hiragana": "にぎやか", "arti": "Ramai / Meriah (KS-na)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 258, "kanji": "有名", "hiragana": "ゆうめい", "arti": "Terkenal (KS-na)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 259, "kanji": "親切", "hiragana": "しんせつ", "arti": "Ramah / Baik hati (KS-na)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 260, "kanji": "元気", "hiragana": "げんき", "arti": "Sehat / Bersemangat (KS-na)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 261, "kanji": "暇", "hiragana": "ひま", "arti": "Senggang / Luang (KS-na)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 262, "kanji": "便利", "hiragana": "べんり", "arti": "Praktis (KS-na)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 263, "kanji": "不便", "hiragana": "ふべん", "arti": "Tidak praktis (KS-na)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 264, "kanji": "素敵", "hiragana": "すてき", "arti": "Bagus sekali / Indah (KS-na)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 265, "kanji": "好き", "hiragana": "すき", "arti": "Suka (KS-na)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 266, "kanji": "嫌い", "hiragana": "きらい", "arti": "Benci / Tidak suka (KS-na)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 267, "kanji": "上手", "hiragana": "じょうず", "arti": "Pintar / Mahir (KS-na)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 268, "kanji": "下手", "hiragana": "へた", "arti": "Tidak mahir / Payah (KS-na)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 269, "kanji": "簡単", "hiragana": "かんたん", "arti": "Mudah / Sederhana (KS-na)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 270, "kanji": "大切", "hiragana": "たいせつ", "arti": "Penting / Berharga (KS-na)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 271, "kanji": "大丈夫", "hiragana": "だいじょうぶ", "arti": "Tidak apa-apa / Aman (KS-na)", "kategori": "Kata Sifat", "author": "Sistem"}, {"id": 272, "kanji": "いつも", "hiragana": "いつも", "arti": "Selalu", "kategori": "Lainnya", "author": "Sistem"}, {"id": 273, "kanji": "時々", "hiragana": "ときどき", "arti": "Kadang-kadang", "kategori": "Lainnya", "author": "Sistem"}, {"id": 274, "kanji": "よく", "hiragana": "よく", "arti": "Sering / Dengan baik", "kategori": "Lainnya", "author": "Sistem"}, {"id": 275, "kanji": "あまり", "hiragana": "あまり", "arti": "Tidak begitu (+ negatif)", "kategori": "Lainnya", "author": "Sistem"}, {"id": 276, "kanji": "全然", "hiragana": "ぜんぜん", "arti": "Sama sekali tidak (+ negatif)", "kategori": "Lainnya", "author": "Sistem"}, {"id": 277, "kanji": "とても", "hiragana": "とても", "arti": "Sangat", "kategori": "Lainnya", "author": "Sistem"}, {"id": 278, "kanji": "少し", "hiragana": "すこし", "arti": "Sedikit", "kategori": "Lainnya", "author": "Sistem"}, {"id": 279, "kanji": "たくさん", "hiragana": "たくさん", "arti": "Banyak", "kategori": "Lainnya", "author": "Sistem"}, {"id": 280, "kanji": "もう", "hiragana": "もう", "arti": "Sudah / Lagi", "kategori": "Lainnya", "author": "Sistem"}, {"id": 281, "kanji": "まだ", "hiragana": "まだ", "arti": "Masih / Belum", "kategori": "Lainnya", "author": "Sistem"}, {"id": 282, "kanji": "一緒に", "hiragana": "いっしょに", "arti": "Bersama-sama", "kategori": "Lainnya", "author": "Sistem"}, {"id": 283, "kanji": "一人で", "hiragana": "ひとりで", "arti": "Sendirian", "kategori": "Lainnya", "author": "Sistem"}, {"id": 284, "kanji": "すぐ", "hiragana": "すぐ", "arti": "Segera / Langsung", "kategori": "Lainnya", "author": "Sistem"}, {"id": 285, "kanji": "ゆっくり", "hiragana": "ゆっくり", "arti": "Pelan-pelan / Santai", "kategori": "Lainnya", "author": "Sistem"}, {"id": 286, "kanji": "真っ直ぐ", "hiragana": "まっすぐ", "arti": "Lurus", "kategori": "Lainnya", "author": "Sistem"}, {"id": 287, "kanji": "大勢", "hiragana": "おおぜい", "arti": "Banyak orang", "kategori": "Lainnya", "author": "Sistem"}, {"id": 288, "kanji": "全部", "hiragana": "ぜんぶ", "arti": "Semuanya", "kategori": "Lainnya", "author": "Sistem"}, {"id": 289, "kanji": "一番", "hiragana": "いちばん", "arti": "Paling / Nomor satu", "kategori": "Lainnya", "author": "Sistem"}, {"id": 290, "kanji": "それから", "hiragana": "それから", "arti": "Setelah itu / Kemudian", "kategori": "Lainnya", "author": "Sistem"}, {"id": 291, "kanji": "しかし", "hiragana": "しかし", "arti": "Tetapi / Namun", "kategori": "Lainnya", "author": "Sistem"}];
+const BASE_BUNPOU = [{"id": 1, "level": "N5", "judul_pola": "1. ～は～です / ではありません (Kalimat Nomina)", "rumus": "KB 1 + は + KB 2 + です / ではありません", "penjelasan": "Menyatakan identitas, profesi, atau status. Bentuk negatif sopannya adalah ではありません (atau じゃありません).", "contoh_jp": "わたしは がくせいです。にほんじんでは ありません。", "contoh_id": "Saya adalah pelajar. Saya bukan orang Jepang.", "author": "Sistem"}, {"id": 2, "level": "N5", "judul_pola": "2. ～も (Partikel Juga)", "rumus": "KB + も + Predikat", "penjelasan": "Menggantikan partikel は, が, atau を ketika memiliki kesamaan predikat dengan pernyataan sebelumnya.", "contoh_jp": "ミラーさんは かいしゃいんです。グプタさんも かいしゃいんです。", "contoh_id": "Saudara Miller adalah karyawan. Saudara Gupta juga karyawan.", "author": "Sistem"}, {"id": 3, "level": "N5", "judul_pola": "3. ～の～ (Kepemilikan & Keterangan Isi)", "rumus": "KB 1 + の + KB 2", "penjelasan": "Menghubungkan dua kata benda untuk menyatakan kepemilikan, asal, bidang, atau keterangan.", "contoh_jp": "これは コンピューターの ほんです。", "contoh_id": "Ini adalah buku tentang komputer.", "author": "Sistem"}, {"id": 4, "level": "N5", "judul_pola": "4. これ / それ / あれ / どれ (Kata Tunjuk Benda)", "rumus": "これ / それ / あれ + は + KB + です", "penjelasan": "これ (ini, dekat pembicara), それ (itu, dekat lawan bicara), あれ (itu, jauh dari keduanya), どれ (yang mana).", "contoh_jp": "それは わたしの かぎです。", "contoh_id": "Itu adalah kunci milik saya.", "author": "Sistem"}, {"id": 5, "level": "N5", "judul_pola": "5. この / その / あの / どの + Kata Benda", "rumus": "この / その / あの + KB + は～", "penjelasan": "Kata tunjuk yang wajib langsung diikuti oleh Kata Benda di belakangnya.", "contoh_jp": "あの ひとは どなたですか。", "contoh_id": "Orang yang di sana itu siapa?", "author": "Sistem"}, {"id": 6, "level": "N5", "judul_pola": "6. ここ / そこ / あそこ / どこ (Kata Tunjuk Tempat)", "rumus": "ここ / そこ / あそこ + は + Tempat + です", "penjelasan": "Menunjukkan lokasi: ここ (di sini), そこ (di situ), あそこ (di sana). Bentuk sopannya: こちら / そちら / あちら.", "contoh_jp": "うけつけは あそこです。", "contoh_id": "Meja resepsionis ada di sebelah sana.", "author": "Sistem"}, {"id": 7, "level": "N5", "judul_pola": "7. ～時 ～分 (Menyatakan Jam & Menit)", "rumus": "Angka + じ + Angka + ふん/ぷん + です", "penjelasan": "Perhatikan perubahan bunyi khusus: 4時 (よじ), 7時 (しちじ), 9時 (くじ), dan 30分 (さんじゅっぷん / はん).", "contoh_jp": "いま ごぜん くじ はん です。", "contoh_id": "Sekarang pukul 09.30 pagi.", "author": "Sistem"}, {"id": 8, "level": "N5", "judul_pola": "8. ～から～まで (Rentang Waktu & Tempat)", "rumus": "Waktu/Tempat 1 + から + Waktu/Tempat 2 + まで", "penjelasan": "Menyatakan titik awal (dari) hingga titik akhir (sampai) untuk waktu maupun jarak tempat.", "contoh_jp": "ぎんこうは くじから さんじまでです。", "contoh_id": "Bank buka dari jam 9 sampai jam 3.", "author": "Sistem"}, {"id": 9, "level": "N5", "judul_pola": "9. ～に (Partikel Waktu Spesifik)", "rumus": "Waktu Spesifik (Jam/Hari/Tanggal) + に + KK", "penjelasan": "Menandai waktu terjadinya aksi. Tidak dipakai untuk kata waktu relatif seperti きょう, あした, まいにち.", "contoh_jp": "まいあさ ろくじに おきます。", "contoh_id": "Setiap pagi saya bangun pada pukul 6.", "author": "Sistem"}, {"id": 10, "level": "N5", "judul_pola": "10. ～へ / ～に いきます・きます・かえります", "rumus": "Tempat + へ (atau に) + KK Perpindahan", "penjelasan": "Menunjukkan arah tujuan perpindahan. Partikel へ dibaca sebagai \"e\".", "contoh_jp": "らいしゅう きょうとへ いきます。", "contoh_id": "Minggu depan saya akan pergi ke Kyoto.", "author": "Sistem"}, {"id": 11, "level": "N5", "judul_pola": "11. ～で (Transportasi & Alat)", "rumus": "Alat/Kendaraan + で + KK", "penjelasan": "Menandai sarana transportasi, alat kerja, atau bahasa yang digunakan. Untuk jalan kaki memakai あるいて (tanpa で).", "contoh_jp": "でんしゃで かいしゃへ いきます。", "contoh_id": "Saya pergi ke kantor naik kereta.", "author": "Sistem"}, {"id": 12, "level": "N5", "judul_pola": "12. ～と (Bersama Orang & Penghubung KB)", "rumus": "Orang + と + KK / KB 1 + と + KB 2", "penjelasan": "Menyatakan melakukan aktivitas bersama seseorang, atau menghubungkan dua kata benda (dan).", "contoh_jp": "ともだちと えいがを みました。", "contoh_id": "Saya menonton film bersama teman.", "author": "Sistem"}, {"id": 13, "level": "N5", "judul_pola": "13. ～を (Partikel Objek Langsung)", "rumus": "KB + を + KK Transitif", "penjelasan": "Menandai objek yang dikenai tindakan langsung. Partikel を dibaca \"o\".", "contoh_jp": "パンと たまごを たべます。", "contoh_id": "Saya makan roti dan telur.", "author": "Sistem"}, {"id": 14, "level": "N5", "judul_pola": "14. ～で (Tempat Terjadinya Aktivitas)", "rumus": "Tempat + で + KK Aksi", "penjelasan": "Menandai lokasi berlangsungnya suatu kegiatan atau peristiwa.", "contoh_jp": "えきの まえで しんぶんを かいました。", "contoh_id": "Saya membeli koran di depan stasiun.", "author": "Sistem"}, {"id": 15, "level": "N5", "judul_pola": "15. ～ませんか / ～ましょう (Ajakan)", "rumus": "KK (Bentuk Masu dicoret) + ませんか / ましょう", "penjelasan": "～ませんか untuk mengajak secara sopan (maukah?), ～ましょう untuk mengajak/menyetujui (ayo).", "contoh_jp": "いっしょに おちゃを のみませんか。ええ、のみましょう。", "contoh_id": "Maukah minum teh bersama? Ya, ayo minum.", "author": "Sistem"}, {"id": 16, "level": "N5", "judul_pola": "16. ～に (Penerima) & ～から (Pemberi)", "rumus": "Orang + に あげます / Orang + に(から) もらいます", "penjelasan": "Partikel に menandai pihak penerima pada あげます, dan menandai pihak pemberi pada もらいます.", "contoh_jp": "わたしは ははに はなを あげました。", "contoh_id": "Saya memberi bunga kepada ibu.", "author": "Sistem"}, {"id": 17, "level": "N5", "judul_pola": "17. もう～ました / まだです (Sudah & Belum)", "rumus": "もう + KK (Bentuk ました) / いいえ、まだです", "penjelasan": "Menanyakan dan menjawab apakah suatu aktivitas sudah selesai dilakukan.", "contoh_jp": "もう しゅくだいを しましたか。――はい、もう しました。", "contoh_id": "Apakah sudah mengerjakan PR? -- Ya, sudah.", "author": "Sistem"}, {"id": 18, "level": "N5", "judul_pola": "18. Kata Sifat-i & Kata Sifat-na (Bentuk Dasar)", "rumus": "KS-i + です / KS-na + です (tanpa な)", "penjelasan": "KS-i selalu berakhiran huruf い (kecuali きれい, ゆうめい yang merupakan KS-na).", "contoh_jp": "ふじさんは たかいです。ならは しずかな まちです。", "contoh_id": "Gunung Fuji tinggi. Nara adalah kota yang tenang.", "author": "Sistem"}, {"id": 19, "level": "N5", "judul_pola": "19. とても / あまり～ません (Tingkat Keterangan)", "rumus": "とても + Positif / あまり + Negatif", "penjelasan": "とても berarti sangat (selalu kalimat positif), あまり berarti tidak begitu (selalu kalimat negatif).", "contoh_jp": "この えいがは あまり おもしろくないです。", "contoh_id": "Film ini tidak begitu menarik.", "author": "Sistem"}, {"id": 20, "level": "N5", "judul_pola": "20. ～が あります / わかります (Kepemilikan & Paham)", "rumus": "KB + が + あります / わかります", "penjelasan": "Kata kerja あります (punya) dan わかります (mengerti) selalu menandai objeknya dengan partikel が.", "contoh_jp": "わたしは ひらがなが わかります。じかんが ありません。", "contoh_id": "Saya mengerti Hiragana. Saya tidak punya waktu.", "author": "Sistem"}, {"id": 21, "level": "N5", "judul_pola": "21. ～が すきです / きらいです / じょうずです / へたです", "rumus": "KB + が + すき / きらい / じょうず / へた です", "penjelasan": "Menyatakan kesukaan atau kemahiran terhadap suatu hal menggunakan partikel が.", "contoh_jp": "わたしは りょうりが じょうずでは ありません。", "contoh_id": "Saya tidak pandai memasak.", "author": "Sistem"}, {"id": 22, "level": "N5", "judul_pola": "22. ～から (Alasan / Sebab-Akibat)", "rumus": "Kalimat Alasan + から、Kalimat Akibat", "penjelasan": "Menjelaskan alasan di bagian depan sebelum から, lalu diikuti akibatnya.", "contoh_jp": "じかんが ありませんから、タクシーで いきます。", "contoh_id": "Karena tidak ada waktu, saya pergi naik taksi.", "author": "Sistem"}, {"id": 23, "level": "N5", "judul_pola": "23. ～に～があります / います (Keberadaan)", "rumus": "Tempat + に + Benda/Orang + が + あります / います", "penjelasan": "あります untuk benda mati/tumbuhan; います untuk manusia/hewan.", "contoh_jp": "にわに いぬが います。へやに テレビが あります。", "contoh_id": "Di halaman ada anjing. Di kamar ada TV.", "author": "Sistem"}, {"id": 24, "level": "N5", "judul_pola": "24. ～や～など (Menyebutkan Sebagian Contoh)", "rumus": "KB 1 + や + KB 2 + など", "penjelasan": "Menyebutkan beberapa benda sebagai perwakilan dari masih banyak benda lainnya.", "contoh_jp": "はこの なかに てがみや しゃしんなどが あります。", "contoh_id": "Di dalam kotak ada surat, foto, dan lain-lain.", "author": "Sistem"}, {"id": 25, "level": "N5", "judul_pola": "25. Kata Posisi (うえ・した・まえ・うしろ・なか・そと)", "rumus": "KB 1 + の + Posisi + に + KB 2 + が あります", "penjelasan": "Menjelaskan letak spesifik suatu benda terhadap benda acuan.", "contoh_jp": "つくえの したに ねこが います。", "contoh_id": "Di bawah meja ada kucing.", "author": "Sistem"}, {"id": 26, "level": "N5", "judul_pola": "26. Kata Bantu Bilangan (Josuushi)", "rumus": "KB + を + Jumlah (tanpa partikel) + KK", "penjelasan": "Kata bilangan diletakkan langsung sebelum kata kerja tanpa partikel di antaranya.", "contoh_jp": "りんごを よっつ かいました。", "contoh_id": "Saya membeli 4 buah apel.", "author": "Sistem"}, {"id": 27, "level": "N5", "judul_pola": "27. ～てください (Permintaan Sopan)", "rumus": "KK (Bentuk Te) + ください", "penjelasan": "Meminta atau mempersilakan lawan bicara melakukan sesuatu secara sopan.", "contoh_jp": "すみませんが、この かんじの よみかたを おしえて ください。", "contoh_id": "Permisi, tolong beri tahu cara baca Kanji ini.", "author": "Sistem"}, {"id": 28, "level": "N5", "judul_pola": "28. ～ています (Sedang Berlangsung & Status)", "rumus": "KK (Bentuk Te) + います", "penjelasan": "Menyatakan aksi yang sedang terjadi sekarang, profesi, tempat tinggal, atau status menikah.", "contoh_jp": "いま あめが ふっています。わたしは とうきょうに すんでいます。", "contoh_id": "Sekarang sedang turun hujan. Saya tinggal di Tokyo.", "author": "Sistem"}, {"id": 29, "level": "N5", "judul_pola": "29. ～ましょうか (Menawarkan Bantuan)", "rumus": "KK (Bentuk Masu dicoret) + ましょうか", "penjelasan": "Menawarkan bantuan kepada lawan bicara secara sopan.", "contoh_jp": "かさがないですね。かしましょうか。", "contoh_id": "Tidak punya payung ya. Mari saya pinjamkan?", "author": "Sistem"}, {"id": 30, "level": "N5", "judul_pola": "30. ～てもいいですか (Meminta Izin)", "rumus": "KK (Bentuk Te) + もいいですか", "penjelasan": "Meminta izin untuk melakukan suatu tindakan.", "contoh_jp": "ここに すわっても いいですか。――ええ、どうぞ。", "contoh_id": "Bolehkah saya duduk di sini? -- Ya, silakan.", "author": "Sistem"}, {"id": 31, "level": "N5", "judul_pola": "31. ～てはいけません (Larangan Keras)", "rumus": "KK (Bentuk Te) + はいけません", "penjelasan": "Menyatakan larangan atau aturan yang tidak boleh dilanggar.", "contoh_jp": "びじゅつかんの なかで しゃしんを とっては いけません。", "contoh_id": "Di dalam museum seni tidak boleh mengambil foto.", "author": "Sistem"}, {"id": 32, "level": "N5", "judul_pola": "32. ～て、～ (Urutan Aksi Beruntun)", "rumus": "KK 1 (Bentuk Te)、KK 2 (Bentuk Te)、KK 3", "penjelasan": "Menggabungkan beberapa aktivitas secara berurutan dalam satu kalimat.", "contoh_jp": "きのう デパートへ いって、かいものして、えいがを みました。", "contoh_id": "Kemarin saya pergi ke toserba, berbelanja, lalu menonton film.", "author": "Sistem"}, {"id": 33, "level": "N5", "judul_pola": "33. ～てから (Setelah Melakukan... Berurutan)", "rumus": "KK 1 (Bentuk Te) + から、KK 2", "penjelasan": "Menekankan bahwa KK 2 dilakukan tepat setelah KK 1 selesai.", "contoh_jp": "くにへ かえってから、ちちの かいしゃで はたらきます。", "contoh_id": "Setelah pulang ke negara asal, saya akan bekerja di perusahaan ayah.", "author": "Sistem"}, {"id": 34, "level": "N5", "judul_pola": "34. Sambungan Kata Sifat & Kata Benda (～くて / ～で)", "rumus": "KS-i (dicoret い) + くて / KS-na & KB + で", "penjelasan": "Menghubungkan dua sifat atau keterangan dalam satu kalimat.", "contoh_jp": "この レストランは やすくて、おいしいです。", "contoh_id": "Restoran ini murah dan enak.", "author": "Sistem"}, {"id": 35, "level": "N5", "judul_pola": "35. ～ないでください (Tolong Jangan...)", "rumus": "KK (Bentuk Nai) + でください", "penjelasan": "Meminta lawan bicara agar tidak melakukan suatu tindakan.", "contoh_jp": "わすれないで ください。", "contoh_id": "Tolong jangan lupa.", "author": "Sistem"}, {"id": 36, "level": "N5", "judul_pola": "36. ～なければなりません (Harus Melakukan...)", "rumus": "KK (Bentuk Nai dicoret い) + ければなりません", "penjelasan": "Menyatakan keharusan atau kewajiban mutlak.", "contoh_jp": "くすりを のまなければ なりません。", "contoh_id": "Saya harus minum obat.", "author": "Sistem"}, {"id": 37, "level": "N5", "judul_pola": "37. ～なくてもいいです (Tidak Perlu / Tidak Harus)", "rumus": "KK (Bentuk Nai dicoret い) + くてもいいです", "penjelasan": "Menyatakan bahwa suatu tindakan tidak perlu dilakukan.", "contoh_jp": "あしたは こなくても いいです。", "contoh_id": "Besok tidak perlu datang.", "author": "Sistem"}, {"id": 38, "level": "N5", "judul_pola": "38. ～ことができます (Bisa / Mampu Melakukan...)", "rumus": "KK (Bentuk Kamus) + ことができます / KB + ができます", "penjelasan": "Menyatakan kemampuan atau kemungkinan melakukan sesuatu.", "contoh_jp": "カードで はらう ことが できます。", "contoh_id": "Bisa membayar dengan kartu.", "author": "Sistem"}, {"id": 39, "level": "N5", "judul_pola": "39. ～まえに (Sebelum Melakukan...)", "rumus": "KK (Bentuk Kamus) + まえに / KB + のまえに", "penjelasan": "Menyatakan urutan waktu sebelum aksi atau kejadian tertentu.", "contoh_jp": "しょくじの まえに、てを あらいます。", "contoh_id": "Sebelum makan, saya mencuci tangan.", "author": "Sistem"}, {"id": 40, "level": "N5", "judul_pola": "40. ～たことがあります (Pernah Melakukan...)", "rumus": "KK (Bentuk Ta) + ことがあります", "penjelasan": "Menyatakan pengalaman yang pernah dialami.", "contoh_jp": "うまに のった ことが あります。", "contoh_id": "Saya pernah menunggang kuda.", "author": "Sistem"}, {"id": 41, "level": "N5", "judul_pola": "41. ～たり～たりします (Melakukan... dan...)", "rumus": "KK (Bentuk Ta) + り、KK (Bentuk Ta) + りします", "penjelasan": "Menyebutkan contoh beberapa kegiatan secara tidak berurutan.", "contoh_jp": "にちようびは テニスを したり、さんぽしたり します。", "contoh_id": "Hari Minggu saya bermain tenis, jalan-jalan, dan lain-lain.", "author": "Sistem"}, {"id": 42, "level": "N5", "judul_pola": "42. ～なります / ～します (Perubahan Keadaan)", "rumus": "KS-i (～く) / KS-na & KB (～に) + なります", "penjelasan": "Menyatakan perubahan keadaan secara alami (なります) atau disengaja (します).", "contoh_jp": "さむく なりましたね。おとを おおきく します。", "contoh_id": "Sudah menjadi dingin ya. Saya besarkan suaranya.", "author": "Sistem"}, {"id": 43, "level": "N5", "judul_pola": "43. ～たいです / ～がほしいです (Keinginan)", "rumus": "KK (Masu dicoret) + たいです / KB + がほしいです", "penjelasan": "～たい untuk keinginan melakukan aksi; ～がほしい untuk keinginan memiliki benda.", "contoh_jp": "みずが のみたいです。くるまが ほしいです。", "contoh_id": "Saya ingin minum air. Saya ingin mobil.", "author": "Sistem"}, {"id": 44, "level": "N5", "judul_pola": "44. ～ながら (Sambil Melakukan...)", "rumus": "KK 1 (Masu dicoret) + ながら + KK 2", "penjelasan": "Melakukan dua kegiatan bersamaan oleh subjek yang sama.", "contoh_jp": "テレビを みながら、しょくじします。", "contoh_id": "Saya makan sambil menonton TV.", "author": "Sistem"}, {"id": 45, "level": "N5", "judul_pola": "45. ～たほうがいいです (Saran / Anjuran)", "rumus": "KK (Bentuk Ta / Bentuk Nai) + ほうがいいです", "penjelasan": "Memberikan saran atau nasihat yang lebih baik dilakukan.", "contoh_jp": "まいにち うんどうした ほうが いいです。", "contoh_id": "Sebaiknya berolahraga setiap hari.", "author": "Sistem"}, {"id": 46, "level": "N5", "judul_pola": "46. ～より～のほうが / ～のなかで～がいちばん", "rumus": "KB 1 より KB 2 のほうが～ / KB のなかで KB がいちばん～", "penjelasan": "Perbandingan dua hal (lebih... daripada...) dan superlatif (paling...).", "contoh_jp": "スポーツの なかで サッカーが いちばん おもしろいです。", "contoh_id": "Di antara olahraga, sepak bola paling menarik.", "author": "Sistem"}, {"id": 47, "level": "N5", "judul_pola": "47. ～とおもいます / ～といいます (Pendapat & Kutipan)", "rumus": "Kalimat Bentuk Biasa + とおもいます / と いいます", "penjelasan": "Menyatakan dugaan/pendapat (とおもいます) atau mengutip ucapan (といいます).", "contoh_jp": "あしたは あめが ふると おもいます。", "contoh_id": "Saya pikir besok akan turun hujan.", "author": "Sistem"}, {"id": 48, "level": "N5", "judul_pola": "48. ～でしょう (Konfirmasi & Perkiraan)", "rumus": "Kalimat Bentuk Biasa (tanpa だ untuk KS-na/KB) + でしょう", "penjelasan": "Meminta persetujuan lawan bicara (kan?) atau menyatakan perkiraan.", "contoh_jp": "あしたは いい てんきでしょう。", "contoh_id": "Besok cuacanya pasti bagus, kan?", "author": "Sistem"}, {"id": 49, "level": "N5", "judul_pola": "49. ～とき (Ketika / Saat...)", "rumus": "KK / KS-i / KS-na (な) / KB (の) + とき", "penjelasan": "Menyatakan waktu atau kondisi saat suatu kejadian berlangsung.", "contoh_jp": "ひまな とき、うちへ あそびに きて ください。", "contoh_id": "Ketika senggang, silakan datang bermain ke rumah.", "author": "Sistem"}, {"id": 50, "level": "N5", "judul_pola": "50. ～と (Pengandaian Otomatis & Petunjuk Arah)", "rumus": "KK (Bentuk Kamus / Nai) + と、Hasil Otomatis", "penjelasan": "Menyatakan akibat yang pasti terjadi atau petunjuk arah jalan.", "contoh_jp": "この ボタンを おすと、おつりが でます。", "contoh_id": "Kalau menekan tombol ini, uang kembaliannya akan keluar.", "author": "Sistem"}];
+const BASE_SOAL = [{"id": 1, "kategori": "Bunpou", "materi": "Partikel Tempat Aksi", "pertanyaan": "きのう としょかん（ ） にほんごの ほんを かりました。", "opsi_a": "で", "opsi_b": "に", "opsi_c": "へ", "opsi_d": "を", "jawaban_benar": "A", "author": "Sistem"}, {"id": 2, "kategori": "Bunpou", "materi": "Urutan Waktu (まえに)", "pertanyaan": "まいばん ねる（ ）、はを みがきます。", "opsi_a": "あとで", "opsi_b": "まえに", "opsi_c": "ながら", "opsi_d": "から", "jawaban_benar": "B", "author": "Sistem"}, {"id": 3, "kategori": "Bunpou", "materi": "Urutan Waktu (あとで)", "pertanyaan": "ばんごはんを（ ）あとで、おふろに はいります。", "opsi_a": "たべる", "opsi_b": "たべて", "opsi_c": "たべた", "opsi_d": "たべない", "jawaban_benar": "C", "author": "Sistem"}, {"id": 4, "kategori": "Bunpou", "materi": "Konjugasi Kata Sifat-i", "pertanyaan": "この へやは あまり（ ）です。", "opsi_a": "ひろくない", "opsi_b": "ひろくなかった", "opsi_c": "ひろい", "opsi_d": "ひろかった", "jawaban_benar": "A", "author": "Sistem"}, {"id": 5, "kategori": "Bunpou", "materi": "Konjugasi Kata Sifat-na", "pertanyaan": "きのうの おまつりは とても（ ）。", "opsi_a": "にぎやかです", "opsi_b": "にぎやかでした", "opsi_c": "にぎやかくないです", "opsi_d": "にぎやかかった", "jawaban_benar": "B", "author": "Sistem"}, {"id": 6, "kategori": "Bunpou", "materi": "Meminta Izin (てもいい)", "pertanyaan": "きょうしつで しゃしんを（ ）も いいですか。", "opsi_a": "とる", "opsi_b": "とった", "opsi_c": "とって", "opsi_d": "とらない", "jawaban_benar": "C", "author": "Sistem"}, {"id": 7, "kategori": "Bunpou", "materi": "Larangan (てはいけない)", "pertanyaan": "びょういんの なかで たばこを（ ）はいけません。", "opsi_a": "すう", "opsi_b": "すって", "opsi_c": "すった", "opsi_d": "すわない", "jawaban_benar": "B", "author": "Sistem"}, {"id": 8, "kategori": "Bunpou", "materi": "Permintaan Jangan (ないで)", "pertanyaan": "ここに くるまを（ ）で ください。", "opsi_a": "とめる", "opsi_b": "とめて", "opsi_c": "とめた", "opsi_d": "とめない", "jawaban_benar": "D", "author": "Sistem"}, {"id": 9, "kategori": "Bunpou", "materi": "Kemampuan (ことができる)", "pertanyaan": "わたしは かんじを すこし（ ）ことが できます。", "opsi_a": "よむ", "opsi_b": "よんで", "opsi_c": "よんだ", "opsi_d": "よみます", "jawaban_benar": "A", "author": "Sistem"}, {"id": 10, "kategori": "Bunpou", "materi": "Kegiatan (たり～たり)", "pertanyaan": "にちようびは ほんを（ ）、おんがくを きいたり します。", "opsi_a": "よむり", "opsi_b": "よんだり", "opsi_c": "よんでり", "opsi_d": "よみたり", "jawaban_benar": "B", "author": "Sistem"}, {"id": 11, "kategori": "Bunpou", "materi": "Anjuran (たほうがいい)", "pertanyaan": "かぜを ひきましたから、きょうは はやく（ ）ほうが いいです。", "opsi_a": "ねる", "opsi_b": "ねて", "opsi_c": "ねた", "opsi_d": "ねない", "jawaban_benar": "C", "author": "Sistem"}, {"id": 12, "kategori": "Bunpou", "materi": "Perbandingan (より)", "pertanyaan": "バス（ ） でんしゃの ほうが はやいです。", "opsi_a": "から", "opsi_b": "まで", "opsi_c": "ほど", "opsi_d": "より", "jawaban_benar": "D", "author": "Sistem"}, {"id": 13, "kategori": "Bunpou", "materi": "Alasan Halus (ので)", "pertanyaan": "この まちは しずか（ ）、とても すきです。", "opsi_a": "ので", "opsi_b": "なので", "opsi_c": "だので", "opsi_d": "での", "jawaban_benar": "B", "author": "Sistem"}, {"id": 14, "kategori": "Bunpou", "materi": "Partikel Keberadaan", "pertanyaan": "つくえの うえ（ ） あたらしい しんぶんが あります。", "opsi_a": "で", "opsi_b": "を", "opsi_c": "に", "opsi_d": "へ", "jawaban_benar": "C", "author": "Sistem"}, {"id": 15, "kategori": "Bunpou", "materi": "Kewajiban (なければなりません)", "pertanyaan": "あした しけんが ありますから、きょうは べんきょう（ ）なりません。", "opsi_a": "しなければ", "opsi_b": "しないでは", "opsi_c": "しては", "opsi_d": "したら", "jawaban_benar": "A", "author": "Sistem"}, {"id": 16, "kategori": "Bunpou", "materi": "Tidak Perlu (なくてもいい)", "pertanyaan": "あしたは やすみですから、はやく（ ）いいです。", "opsi_a": "おきなくて", "opsi_b": "おきなくても", "opsi_c": "おきては", "opsi_d": "おきたくても", "jawaban_benar": "B", "author": "Sistem"}, {"id": 17, "kategori": "Bunpou", "materi": "Pengalaman (たことがある)", "pertanyaan": "わたしは ふじさんに（ ）ことが あります。", "opsi_a": "のぼる", "opsi_b": "のぼって", "opsi_c": "のぼった", "opsi_d": "のぼらない", "jawaban_benar": "C", "author": "Sistem"}, {"id": 18, "kategori": "Bunpou", "materi": "Sambil (ながら)", "pertanyaan": "いつも ラジオを（ ）、あさごはんを たべます。", "opsi_a": "きくながら", "opsi_b": "きいてながら", "opsi_c": "きいたながら", "opsi_d": "ききながら", "jawaban_benar": "D", "author": "Sistem"}, {"id": 19, "kategori": "Bunpou", "materi": "Keinginan Benda (がほしい)", "pertanyaan": "たんじょうびに あたらしい とけい（ ） ほしいです。", "opsi_a": "が", "opsi_b": "を", "opsi_c": "に", "opsi_d": "で", "jawaban_benar": "A", "author": "Sistem"}, {"id": 20, "kategori": "Bunpou", "materi": "Menawarkan Bantuan (ましょうか)", "pertanyaan": "あついですね。まどを（ ）。", "opsi_a": "あけませんか", "opsi_b": "あけましょうか", "opsi_c": "あけています", "opsi_d": "あけたいです", "jawaban_benar": "B", "author": "Sistem"}, {"id": 21, "kategori": "Bunpou", "materi": "Partikel Sarana/Alat", "pertanyaan": "まいにち じてんしゃ（ ） がっこうへ いきます。", "opsi_a": "に", "opsi_b": "を", "opsi_c": "で", "opsi_d": "へ", "jawaban_benar": "C", "author": "Sistem"}, {"id": 22, "kategori": "Bunpou", "materi": "Partikel Penerima", "pertanyaan": "わたしは はは（ ） たんじょうびの プレゼントを あげました。", "opsi_a": "を", "opsi_b": "で", "opsi_c": "から", "opsi_d": "に", "jawaban_benar": "D", "author": "Sistem"}, {"id": 23, "kategori": "Bunpou", "materi": "Partikel Pemberi", "pertanyaan": "せんせい（ ） この じしょを もらいました。", "opsi_a": "に", "opsi_b": "を", "opsi_c": "で", "opsi_d": "へ", "jawaban_benar": "A", "author": "Sistem"}, {"id": 24, "kategori": "Bunpou", "materi": "Kata Tanya Jumlah Benda", "pertanyaan": "りんごを（ ）かいましたか。――いつつ かいました。", "opsi_a": "いくら", "opsi_b": "いくつ", "opsi_c": "なんにん", "opsi_d": "なんがい", "jawaban_benar": "B", "author": "Sistem"}, {"id": 25, "kategori": "Bunpou", "materi": "Kata Tanya Harga", "pertanyaan": "この かばんは（ ）ですか。――さんぜんえんです。", "opsi_a": "いくつ", "opsi_b": "どれ", "opsi_c": "いくら", "opsi_d": "どちら", "jawaban_benar": "C", "author": "Sistem"}, {"id": 26, "kategori": "Bunpou", "materi": "Partikel Batas Waktu", "pertanyaan": "ぎんこうは くじ（ ） さんじまでです。", "opsi_a": "に", "opsi_b": "で", "opsi_c": "を", "opsi_d": "から", "jawaban_benar": "D", "author": "Sistem"}, {"id": 27, "kategori": "Bunpou", "materi": "Perubahan Keadaan (なります)", "pertanyaan": "はるに なりましたから、だんだん（ ）なりました。", "opsi_a": "あたたかい", "opsi_b": "あたたかく", "opsi_c": "あたたかいに", "opsi_d": "あたたかくて", "jawaban_benar": "B", "author": "Sistem"}, {"id": 28, "kategori": "Bunpou", "materi": "Pendapat (とおもいます)", "pertanyaan": "あしたは あめが（ ）と おもいます。", "opsi_a": "ふる", "opsi_b": "ふって", "opsi_c": "ふります", "opsi_d": "ふり", "jawaban_benar": "A", "author": "Sistem"}, {"id": 29, "kategori": "Bunpou", "materi": "Pengandaian Otomatis (と)", "pertanyaan": "この みちを まっすぐ（ ）、みぎに えきが あります。", "opsi_a": "いって", "opsi_b": "いった", "opsi_c": "いくと", "opsi_d": "いったら", "jawaban_benar": "C", "author": "Sistem"}, {"id": 30, "kategori": "Bunpou", "materi": "Ketika / Saat (とき)", "pertanyaan": "こども（ ） とき、よく かわで およぎました。", "opsi_a": "の", "opsi_b": "な", "opsi_c": "だ", "opsi_d": "に", "jawaban_benar": "A", "author": "Sistem"}, {"id": 31, "kategori": "Bunpou", "materi": "Sambungan Kata Sifat-i", "pertanyaan": "この りょうりは（ ）、とても おいしいです。", "opsi_a": "やすいで", "opsi_b": "やすくて", "opsi_c": "やすいくて", "opsi_d": "やすかった", "jawaban_benar": "B", "author": "Sistem"}, {"id": 32, "kategori": "Bunpou", "materi": "Urutan Beruntun (てから)", "pertanyaan": "ばんごはんを（ ）、テレビを みます。", "opsi_a": "たべてから", "opsi_b": "たべたから", "opsi_c": "たべるから", "opsi_d": "たべながら", "jawaban_benar": "A", "author": "Sistem"}, {"id": 33, "kategori": "Bunpou", "materi": "Soal Bintang JLPT N5 (★)", "pertanyaan": "きのう ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ いきました。<br>1. ともだち 2. えき 3. と 4. へ", "opsi_a": "1. ともだち", "opsi_b": "2. えき", "opsi_c": "3. と", "opsi_d": "4. へ", "jawaban_benar": "B", "author": "Sistem"}, {"id": 34, "kategori": "Bunpou", "materi": "Soal Bintang JLPT N5 (★)", "pertanyaan": "わたしは ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ すきです。<br>1. のなかで 2. いちばん 3. くだもの 4. りんごが", "opsi_a": "1. のなかで", "opsi_b": "2. いちばん", "opsi_c": "3. くだもの", "opsi_d": "4. りんごが", "jawaban_benar": "D", "author": "Sistem"}, {"id": 35, "kategori": "Bunpou", "materi": "Soal Bintang JLPT N5 (★)", "pertanyaan": "としょかんで ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ いけません。<br>1. はなして 2. おおきい 3. は 4. こえで", "opsi_a": "1. はなして", "opsi_b": "2. おおきい", "opsi_c": "3. は", "opsi_d": "4. こえで", "jawaban_benar": "A", "author": "Sistem"}, {"id": 36, "kategori": "Bunpou", "materi": "Soal Bintang JLPT N5 (★)", "pertanyaan": "にちようびは ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ します。<br>1. べんきょう 2. たり 3. したり 4. そうじし", "opsi_a": "1. べんきょう", "opsi_b": "2. たり", "opsi_c": "3. したり", "opsi_d": "4. そうじし", "jawaban_benar": "D", "author": "Sistem"}, {"id": 37, "kategori": "Bunpou", "materi": "Soal Bintang JLPT N5 (★)", "pertanyaan": "すみませんが、＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ ください。<br>1. おしえて 2. の 3. を 4. じゅうしょ", "opsi_a": "1. おしえて", "opsi_b": "2. の", "opsi_c": "3. を", "opsi_d": "4. じゅうしょ", "jawaban_benar": "C", "author": "Sistem"}, {"id": 38, "kategori": "Bunpou", "materi": "Soal Bintang JLPT N5 (★)", "pertanyaan": "らいねん ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ おもいます。<br>1. へ 2. と 3. にほん 4. いきたい", "opsi_a": "1. へ", "opsi_b": "2. と", "opsi_c": "3. にほん", "opsi_d": "4. いきたい", "jawaban_benar": "D", "author": "Sistem"}, {"id": 39, "kategori": "Bunpou", "materi": "Wacana JLPT N5 (Bunshou)", "pertanyaan": "きのう わたしは デパートへ いきました。そこで ははの たんじょうびの プレゼントを（ ）。とても うれしかったです。", "opsi_a": "かいます", "opsi_b": "かいました", "opsi_c": "かいません", "opsi_d": "かってください", "jawaban_benar": "B", "author": "Sistem"}, {"id": 40, "kategori": "Bunpou", "materi": "Wacana JLPT N5 (Bunshou)", "pertanyaan": "まいあさ わたしは しちじに おきます。あさごはんを たべてから、がっこうへ いきます。（ ） じゅうにじから しょくどうで ひるごはんを たべます。", "opsi_a": "それから", "opsi_b": "しかし", "opsi_c": "では", "opsi_d": "あまり", "jawaban_benar": "A", "author": "Sistem"}, {"id": 41, "kategori": "Kotoba", "materi": "Bacaan Kanji (Tempat)", "pertanyaan": "「図書館」の よみかたは どれですか。", "opsi_a": "としょかん", "opsi_b": "どうぶつえん", "opsi_c": "びじゅつかん", "opsi_d": "たいいくかん", "jawaban_benar": "A", "author": "Sistem"}, {"id": 42, "kategori": "Kotoba", "materi": "Bacaan Kanji (Kendaraan)", "pertanyaan": "「自転車」の よみかたは どれですか。", "opsi_a": "じどうしゃ", "opsi_b": "でんしゃ", "opsi_c": "じてんしゃ", "opsi_d": "ちかてつ", "jawaban_benar": "C", "author": "Sistem"}, {"id": 43, "kategori": "Kotoba", "materi": "Bacaan Kanji (Fasilitas)", "pertanyaan": "「病院」の よみかたは どれですか。", "opsi_a": "びよういん", "opsi_b": "びょういん", "opsi_c": "ゆうびんきょく", "opsi_d": "ぎんこう", "jawaban_benar": "B", "author": "Sistem"}, {"id": 44, "kategori": "Kotoba", "materi": "Bacaan Kanji (Benda)", "pertanyaan": "「新聞」の よみかたは どれですか。", "opsi_a": "しんぶん", "opsi_b": "ざっし", "opsi_c": "てがみ", "opsi_d": "きって", "jawaban_benar": "A", "author": "Sistem"}, {"id": 45, "kategori": "Kotoba", "materi": "Bacaan Kanji (Transportasi)", "pertanyaan": "「飛行機」の よみかたは どれですか。", "opsi_a": "ふね", "opsi_b": "しんかんせん", "opsi_c": "ひこうき", "opsi_d": "タクシー", "jawaban_benar": "C", "author": "Sistem"}, {"id": 46, "kategori": "Kotoba", "materi": "Bacaan Kanji (Waktu)", "pertanyaan": "「来週」の よみかたは どれですか。", "opsi_a": "せんしゅう", "opsi_b": "こんしゅう", "opsi_c": "まいしゅう", "opsi_d": "らいしゅう", "jawaban_benar": "D", "author": "Sistem"}, {"id": 47, "kategori": "Kotoba", "materi": "Bacaan Kanji (Arah)", "pertanyaan": "「東口」の よみかたは どれですか。", "opsi_a": "にしぐち", "opsi_b": "ひがしぐち", "opsi_c": "みなみぐち", "opsi_d": "きたぐち", "jawaban_benar": "B", "author": "Sistem"}, {"id": 48, "kategori": "Kotoba", "materi": "Bacaan Kanji (Uang)", "pertanyaan": "「一万円」の よみかたは どれですか。", "opsi_a": "いちまんえん", "opsi_b": "せんえん", "opsi_c": "ひゃくえん", "opsi_d": "じゅうまんえん", "jawaban_benar": "A", "author": "Sistem"}, {"id": 49, "kategori": "Kotoba", "materi": "Bacaan Kanji (Hari)", "pertanyaan": "「水曜日」の よみかたは どれですか。", "opsi_a": "もくようび", "opsi_b": "かようび", "opsi_c": "すいようび", "opsi_d": "きんようび", "jawaban_benar": "C", "author": "Sistem"}, {"id": 50, "kategori": "Kotoba", "materi": "Bacaan Kanji (Cuaca)", "pertanyaan": "「天気」の よみかたは どれですか。", "opsi_a": "げんき", "opsi_b": "でんき", "opsi_c": "びょうき", "opsi_d": "てんき", "jawaban_benar": "D", "author": "Sistem"}, {"id": 51, "kategori": "Kotoba", "materi": "Bacaan Kanji (Tanggal)", "pertanyaan": "「二十日」の よみかたは どれですか。", "opsi_a": "にじゅうにち", "opsi_b": "はつか", "opsi_c": "ついたち", "opsi_d": "とおか", "jawaban_benar": "B", "author": "Sistem"}, {"id": 52, "kategori": "Kotoba", "materi": "Bacaan Kanji (Orang)", "pertanyaan": "「一人」の よみかたは どれですか。", "opsi_a": "いちにん", "opsi_b": "ひとり", "opsi_c": "ふたり", "opsi_d": "さんにん", "jawaban_benar": "B", "author": "Sistem"}, {"id": 53, "kategori": "Kotoba", "materi": "Bacaan Kanji (Waktu Pagi)", "pertanyaan": "「午前」の よみかたは どれですか。", "opsi_a": "ごご", "opsi_b": "ごぜん", "opsi_c": "しょうご", "opsi_d": "よなか", "jawaban_benar": "B", "author": "Sistem"}, {"id": 54, "kategori": "Kotoba", "materi": "Bacaan Kanji (Negara)", "pertanyaan": "「外国」の よみかたは どれですか。", "opsi_a": "がいこく", "opsi_b": "ちゅうごく", "opsi_c": "かんこく", "opsi_d": "にほん", "jawaban_benar": "A", "author": "Sistem"}, {"id": 55, "kategori": "Kotoba", "materi": "Bacaan Kanji (Kantor Pos)", "pertanyaan": "「郵便局」の よみかたは どれですか。", "opsi_a": "ぎんこう", "opsi_b": "ゆうびんきょく", "opsi_c": "としょかん", "opsi_d": "たいしかん", "jawaban_benar": "B", "author": "Sistem"}, {"id": 56, "kategori": "Kotoba", "materi": "Penulisan Kanji (Kata Sifat)", "pertanyaan": "この くつは とても「あたらしい」です。", "opsi_a": "古い", "opsi_b": "安い", "opsi_c": "高い", "opsi_d": "新しい", "jawaban_benar": "D", "author": "Sistem"}, {"id": 57, "kategori": "Kotoba", "materi": "Penulisan Kanji (Orang)", "pertanyaan": "あした「ともだち」と えいがを みます。", "opsi_a": "家族", "opsi_b": "友達", "opsi_c": "先生", "opsi_d": "兄弟", "jawaban_benar": "B", "author": "Sistem"}, {"id": 58, "kategori": "Kotoba", "materi": "Penulisan Kanji (Benda)", "pertanyaan": "へやが くらくなりましたから、「でんき」を つけます。", "opsi_a": "天気", "opsi_b": "元気", "opsi_c": "電気", "opsi_d": "病気", "jawaban_benar": "C", "author": "Sistem"}, {"id": 59, "kategori": "Kotoba", "materi": "Penulisan Kanji (Kata Kerja)", "pertanyaan": "スーパーで くだものと やさいを「かいます」。", "opsi_a": "買います", "opsi_b": "書きます", "opsi_c": "聞きます", "opsi_d": "貸します", "jawaban_benar": "A", "author": "Sistem"}, {"id": 60, "kategori": "Kotoba", "materi": "Penulisan Kanji (Aktivitas)", "pertanyaan": "まいあさ あさごはんを たべながら ほんを「よみます」。", "opsi_a": "飲みます", "opsi_b": "休みます", "opsi_c": "住みます", "opsi_d": "読みます", "jawaban_benar": "D", "author": "Sistem"}, {"id": 61, "kategori": "Kotoba", "materi": "Penulisan Kanji (Keluarga)", "pertanyaan": "わたしの「ちち」は かいしゃいんです。", "opsi_a": "母", "opsi_b": "父", "opsi_c": "兄", "opsi_d": "弟", "jawaban_benar": "B", "author": "Sistem"}, {"id": 62, "kategori": "Kotoba", "materi": "Penulisan Kanji (Sekolah)", "pertanyaan": "まいにち はちじに「がっこう」へ いきます。", "opsi_a": "学校", "opsi_b": "学生", "opsi_c": "大学", "opsi_d": "先生", "jawaban_benar": "A", "author": "Sistem"}, {"id": 63, "kategori": "Kotoba", "materi": "Penulisan Katakana (Benda)", "pertanyaan": "つくえの うえに「ノート」が あります。", "opsi_a": "ペン", "opsi_b": "カメラ", "opsi_c": "ノート", "opsi_d": "テーブル", "jawaban_benar": "C", "author": "Sistem"}, {"id": 64, "kategori": "Kotoba", "materi": "Penulisan Kanji (Minuman)", "pertanyaan": "つめたい「みず」を のみたいです。", "opsi_a": "火", "opsi_b": "木", "opsi_c": "水", "opsi_d": "金", "jawaban_benar": "C", "author": "Sistem"}, {"id": 65, "kategori": "Kotoba", "materi": "Penulisan Kanji (Gunung)", "pertanyaan": "にほんの「やま」で ふじさんが いちばん たかいです。", "opsi_a": "川", "opsi_b": "田", "opsi_c": "山", "opsi_d": "空", "jawaban_benar": "C", "author": "Sistem"}, {"id": 66, "kategori": "Kotoba", "materi": "Konteks Kalimat (Meminjam)", "pertanyaan": "わたしは としょかんで にほんごの ほんを（ ）。", "opsi_a": "かしました", "opsi_b": "かりました", "opsi_c": "とめました", "opsi_d": "わすれました", "jawaban_benar": "B", "author": "Sistem"}, {"id": 67, "kategori": "Kotoba", "materi": "Konteks Kalimat (Sekolah)", "pertanyaan": "いえへ かえってから、まいにち がっこうの（ ）を します。", "opsi_a": "りゅうがく", "opsi_b": "しゅくだい", "opsi_c": "てんき", "opsi_d": "きっぷ", "jawaban_benar": "B", "author": "Sistem"}, {"id": 68, "kategori": "Kotoba", "materi": "Konteks Kata Sifat (Situasi)", "pertanyaan": "ここは くるまが おおいですから、とても（ ）です。", "opsi_a": "あぶない", "opsi_b": "かんたん", "opsi_c": "しずか", "opsi_d": "ひろい", "jawaban_benar": "A", "author": "Sistem"}, {"id": 69, "kategori": "Kotoba", "materi": "Konteks Kata Sifat (Suasana)", "pertanyaan": "としょかんの なかは とても（ ）です。", "opsi_a": "にぎやか", "opsi_b": "あぶない", "opsi_c": "しずか", "opsi_d": "せまい", "jawaban_benar": "C", "author": "Sistem"}, {"id": 70, "kategori": "Kotoba", "materi": "Konteks Kata Kerja (Kejadian)", "pertanyaan": "きょうしつに かさを（ ）しまいました。", "opsi_a": "とって", "opsi_b": "わすれて", "opsi_c": "およいで", "opsi_d": "かって", "jawaban_benar": "B", "author": "Sistem"}, {"id": 71, "kategori": "Kotoba", "materi": "Konteks Kata Kerja (Cuaca)", "pertanyaan": "あめが（ ）いますから、かさを もって いきます。", "opsi_a": "ふって", "opsi_b": "ふいて", "opsi_c": "とんで", "opsi_d": "はれて", "jawaban_benar": "A", "author": "Sistem"}, {"id": 72, "kategori": "Kotoba", "materi": "Konteks Kata Kerja (Pakaian)", "pertanyaan": "さむいですから、あつい コートを（ ）。", "opsi_a": "はきます", "opsi_b": "かぶります", "opsi_c": "きます", "opsi_d": "かけます", "jawaban_benar": "C", "author": "Sistem"}, {"id": 73, "kategori": "Kotoba", "materi": "Konteks Kata Benda (Peralatan)", "pertanyaan": "おなかが すきましたから、（ ）で ラーメンを たべます。", "opsi_a": "はし", "opsi_b": "かぎ", "opsi_c": "さら", "opsi_d": "はこ", "jawaban_benar": "A", "author": "Sistem"}, {"id": 74, "kategori": "Kotoba", "materi": "Konteks Kata Keterangan", "pertanyaan": "わたしは にほんごが（ ）わかりません。", "opsi_a": "とても", "opsi_b": "よく", "opsi_c": "ぜんぜん", "opsi_d": "いつも", "jawaban_benar": "C", "author": "Sistem"}, {"id": 75, "kategori": "Kotoba", "materi": "Konteks Transportasi", "pertanyaan": "しんじゅくえきで ちかてつに（ ）。", "opsi_a": "のりかえます", "opsi_b": "あびます", "opsi_c": "ならいます", "opsi_d": "みがきます", "jawaban_benar": "A", "author": "Sistem"}, {"id": 76, "kategori": "Kotoba", "materi": "Sinonim JLPT N5 (Ruigi)", "pertanyaan": "「この もんだいは むずかしくないです。」と おなじ いみの ぶんは どれですか。", "opsi_a": "この もんだいは たいへんです。", "opsi_b": "この もんだいは かんたんです。", "opsi_c": "この もんだいは つまらないです。", "opsi_d": "この もんだいは ながいです。", "jawaban_benar": "B", "author": "Sistem"}, {"id": 77, "kategori": "Kotoba", "materi": "Sinonim JLPT N5 (Ruigi)", "pertanyaan": "「きのう あにが けっこんしました。」と おなじ いみの ぶんは どれですか。", "opsi_a": "きのう おにいさんが けっこんしました。", "opsi_b": "きのう おとうとが けっこんしました。", "opsi_c": "きのう あねが けっこんしました。", "opsi_d": "きのう おじさんが けっこんしました。", "jawaban_benar": "A", "author": "Sistem"}, {"id": 78, "kategori": "Kotoba", "materi": "Sinonim JLPT N5 (Ruigi)", "pertanyaan": "「わたしは いつも ひるごはんの あとで コーヒーを のみます。」", "opsi_a": "ひるごはんを たべる まえに コーヒーを のみます。", "opsi_b": "ひるごはんを たべながら コーヒーを のみます。", "opsi_c": "ひるごはんを たべてから コーヒーを のみます。", "opsi_d": "ひるごはんを たべないで コーヒーを のみます。", "jawaban_benar": "C", "author": "Sistem"}, {"id": 79, "kategori": "Kotoba", "materi": "Sinonim JLPT N5 (Ruigi)", "pertanyaan": "「この えいがは おもしろくなかったです。」と おなじ いみの ぶんは どれですか。", "opsi_a": "この えいがは たのしかったです。", "opsi_b": "この えいがは つまらなかったです。", "opsi_c": "この えいがは みじかかったです。", "opsi_d": "この えいがは むずかしかったです。", "jawaban_benar": "B", "author": "Sistem"}, {"id": 80, "kategori": "Kotoba", "materi": "Sinonim JLPT N5 (Ruigi)", "pertanyaan": "「らいしゅうの どようびは しごとが ありません。」と おなじ いみの ぶんは どれですか。", "opsi_a": "らいしゅうの どようびは いそがしいです。", "opsi_b": "らいしゅうの どようびは たいせつです。", "opsi_c": "らいしゅうの どようびは ゆうめいです。", "opsi_d": "らいしゅうの どようびは ひまです。", "jawaban_benar": "D", "author": "Sistem"}];
+const KANJI_DATA = [{"kanji": "一", "onyomi": "イチ / イツ", "kunyomi": "ひと(つ)", "arti": "Satu"}, {"kanji": "二", "onyomi": "ニ", "kunyomi": "ふた(つ)", "arti": "Dua"}, {"kanji": "三", "onyomi": "サン", "kunyomi": "みっ(つ)", "arti": "Tiga"}, {"kanji": "四", "onyomi": "シ", "kunyomi": "よん / よっ(つ)", "arti": "Empat"}, {"kanji": "五", "onyomi": "ゴ", "kunyomi": "いつ(つ)", "arti": "Lima"}, {"kanji": "六", "onyomi": "ロク", "kunyomi": "むっ(つ)", "arti": "Enam"}, {"kanji": "七", "onyomi": "シチ", "kunyomi": "なな(つ)", "arti": "Tujuh"}, {"kanji": "八", "onyomi": "ハチ", "kunyomi": "やっ(つ)", "arti": "Delapan"}, {"kanji": "九", "onyomi": "キュウ / ク", "kunyomi": "ここの(つ)", "arti": "Sembilan"}, {"kanji": "十", "onyomi": "ジュウ", "kunyomi": "とお", "arti": "Sepuluh"}, {"kanji": "百", "onyomi": "ヒャク", "kunyomi": "-", "arti": "Seratus"}, {"kanji": "千", "onyomi": "セン", "kunyomi": "ち", "arti": "Seribu"}, {"kanji": "万", "onyomi": "マン / バン", "kunyomi": "-", "arti": "Sepuluh ribu"}, {"kanji": "円", "onyomi": "エン", "kunyomi": "まる(い)", "arti": "Yen / Lingkaran"}, {"kanji": "日", "onyomi": "ニチ / ジツ", "kunyomi": "ひ / か", "arti": "Hari / Matahari"}, {"kanji": "月", "onyomi": "ゲツ / ガツ", "kunyomi": "つき", "arti": "Bulan"}, {"kanji": "火", "onyomi": "カ", "kunyomi": "ひ", "arti": "Api"}, {"kanji": "水", "onyomi": "スイ", "kunyomi": "みず", "arti": "Air"}, {"kanji": "木", "onyomi": "モク / ボク", "kunyomi": "き", "arti": "Pohon / Kayu"}, {"kanji": "金", "onyomi": "キン / コン", "kunyomi": "かね", "arti": "Emas / Uang"}, {"kanji": "土", "onyomi": "ド / ト", "kunyomi": "つち", "arti": "Tanah"}, {"kanji": "年", "onyomi": "ネン", "kunyomi": "とし", "arti": "Tahun"}, {"kanji": "時", "onyomi": "ジ", "kunyomi": "とき", "arti": "Waktu / Jam"}, {"kanji": "分", "onyomi": "フン / ブン", "kunyomi": "わ(ける)", "arti": "Menit / Bagian"}, {"kanji": "半", "onyomi": "ハン", "kunyomi": "なか(ば)", "arti": "Setengah"}, {"kanji": "今", "onyomi": "コン / キン", "kunyomi": "いま", "arti": "Sekarang"}, {"kanji": "先", "onyomi": "セン", "kunyomi": "さき", "arti": "Terdahulu / Depan"}, {"kanji": "来", "onyomi": "ライ", "kunyomi": "く(る)", "arti": "Datang / Berikutnya"}, {"kanji": "人", "onyomi": "ジン / ニン", "kunyomi": "ひと", "arti": "Orang"}, {"kanji": "男", "onyomi": "ダン / ナン", "kunyomi": "おとこ", "arti": "Laki-laki"}, {"kanji": "女", "onyomi": "ジョ / ニョ", "kunyomi": "おんな", "arti": "Perempuan"}, {"kanji": "子", "onyomi": "シ / ス", "kunyomi": "こ", "arti": "Anak"}, {"kanji": "父", "onyomi": "フ", "kunyomi": "ちち", "arti": "Ayah"}, {"kanji": "母", "onyomi": "ボ", "kunyomi": "はは", "arti": "Ibu"}, {"kanji": "友", "onyomi": "ユウ", "kunyomi": "とも", "arti": "Teman"}, {"kanji": "学", "onyomi": "ガク", "kunyomi": "まな(ぶ)", "arti": "Belajar"}, {"kanji": "校", "onyomi": "コウ", "kunyomi": "-", "arti": "Sekolah"}, {"kanji": "生", "onyomi": "セイ / ショウ", "kunyomi": "い(きる) / う(まれる)", "arti": "Hidup / Lahir"}, {"kanji": "名", "onyomi": "メイ / ミョウ", "kunyomi": "な", "arti": "Nama"}, {"kanji": "語", "onyomi": "ゴ", "kunyomi": "かた(る)", "arti": "Bahasa / Kata"}, {"kanji": "本", "onyomi": "ホン", "kunyomi": "もと", "arti": "Buku / Asal"}, {"kanji": "山", "onyomi": "サン", "kunyomi": "やま", "arti": "Gunung"}, {"kanji": "川", "onyomi": "セン", "kunyomi": "かわ", "arti": "Sungai"}, {"kanji": "天", "onyomi": "テン", "kunyomi": "あめ / あま", "arti": "Langit / Surga"}, {"kanji": "気", "onyomi": "キ / ケ", "kunyomi": "-", "arti": "Udara / Perasaan"}, {"kanji": "雨", "onyomi": "ウ", "kunyomi": "あめ", "arti": "Hujan"}, {"kanji": "電", "onyomi": "デン", "kunyomi": "-", "arti": "Listrik"}, {"kanji": "車", "onyomi": "シャ", "kunyomi": "くるま", "arti": "Mobil / Kendaraan"}, {"kanji": "駅", "onyomi": "エキ", "kunyomi": "-", "arti": "Stasiun"}, {"kanji": "国", "onyomi": "コク", "kunyomi": "くに", "arti": "Negara"}, {"kanji": "大", "onyomi": "ダイ / タイ", "kunyomi": "おお(きい)", "arti": "Besar"}, {"kanji": "小", "onyomi": "ショウ", "kunyomi": "ちい(さい)", "arti": "Kecil"}, {"kanji": "新", "onyomi": "シン", "kunyomi": "あたら(しい)", "arti": "Baru"}, {"kanji": "古", "onyomi": "コ", "kunyomi": "ふる(い)", "arti": "Lama / Tua"}, {"kanji": "高", "onyomi": "コウ", "kunyomi": "たか(い)", "arti": "Tinggi / Mahal"}, {"kanji": "安", "onyomi": "アン", "kunyomi": "やす(い)", "arti": "Murah / Aman"}, {"kanji": "行", "onyomi": "コウ / ギョウ", "kunyomi": "い(く)", "arti": "Pergi"}, {"kanji": "見", "onyomi": "ケン", "kunyomi": "み(る)", "arti": "Melihat"}, {"kanji": "聞", "onyomi": "ブン / モン", "kunyomi": "き(く)", "arti": "Mendengar"}, {"kanji": "読", "onyomi": "ドク", "kunyomi": "よ(む)", "arti": "Membaca"}, {"kanji": "書", "onyomi": "ショ", "kunyomi": "か(く)", "arti": "Menulis"}, {"kanji": "話", "onyomi": "ワ", "kunyomi": "はな(す)", "arti": "Berbicara"}, {"kanji": "食", "onyomi": "ショク", "kunyomi": "た(べる)", "arti": "Makan"}, {"kanji": "飲", "onyomi": "イン", "kunyomi": "の(む)", "arti": "Minum"}, {"kanji": "買", "onyomi": "バイ", "kunyomi": "か(う)", "arti": "Membeli"}, {"kanji": "休", "onyomi": "キュウ", "kunyomi": "やす(む)", "arti": "Istirahat"}, {"kanji": "上", "onyomi": "ジョウ", "kunyomi": "うえ", "arti": "Atas"}, {"kanji": "下", "onyomi": "カ / ゲ", "kunyomi": "した", "arti": "Bawah"}, {"kanji": "中", "onyomi": "チュウ", "kunyomi": "なか", "arti": "Tengah / Dalam"}, {"kanji": "外", "onyomi": "ガイ / ゲ", "kunyomi": "そと", "arti": "Luar"}, {"kanji": "左", "onyomi": "サ", "kunyomi": "ひだり", "arti": "Kiri"}, {"kanji": "右", "onyomi": "ウ / ユウ", "kunyomi": "みぎ", "arti": "Kanan"}, {"kanji": "北", "onyomi": "ホク", "kunyomi": "きた", "arti": "Utara"}, {"kanji": "南", "onyomi": "ナン", "kunyomi": "みなみ", "arti": "Selatan"}, {"kanji": "東", "onyomi": "トウ", "kunyomi": "ひがし", "arti": "Timur"}, {"kanji": "西", "onyomi": "セイ / サイ", "kunyomi": "にし", "arti": "Barat"}];
+
+const KANA_DATA = {
+    hiragana: {
+        gojuon: [
+            ["あ","a"],["い","i"],["う","u"],["え","e"],["お","o"],
+            ["か","ka"],["き","ki"],["く","ku"],["け","ke"],["こ","ko"],
+            ["さ","sa"],["し","shi"],["す","su"],["せ","se"],["そ","so"],
+            ["た","ta"],["ち","chi"],["つ","tsu"],["て","te"],["と","to"],
+            ["な","na"],["に","ni"],["ぬ","nu"],["ね","ne"],["の","no"],
+            ["は","ha"],["ひ","hi"],["ふ","fu"],["へ","he"],["ほ","ho"],
+            ["ま","ma"],["み","mi"],["む","mu"],["め","me"],["も","mo"],
+            ["や","ya"],["",""],["ゆ","yu"],["",""],["よ","yo"],
+            ["ら","ra"],["り","ri"],["る","ru"],["れ","re"],["ろ","ro"],
+            ["わ","wa"],["",""],["",""],["",""],["を","wo/o"],
+            ["ん","n"],["",""],["",""],["",""],["",""]
+        ],
+        dakuten: [
+            ["が","ga"],["ぎ","gi"],["ぐ","gu"],["げ","ge"],["ご","go"],
+            ["ざ","za"],["じ","ji"],["ず","zu"],["ぜ","ze"],["ぞ","zo"],
+            ["だ","da"],["ぢ","ji"],["づ","zu"],["で","de"],["ど","do"],
+            ["ば","ba"],["び","bi"],["ぶ","bu"],["べ","be"],["ぼ","bo"],
+            ["ぱ","pa"],["ぴ","pi"],["ぷ","pu"],["ぺ","pe"],["ぽ","po"]
+        ]
+    },
+    katakana: {
+        gojuon: [
+            ["ア","a"],["イ","i"],["ウ","u"],["エ","e"],["オ","o"],
+            ["カ","ka"],["キ","ki"],["ク","ku"],["ケ","ke"],["コ","ko"],
+            ["サ","sa"],["シ","shi"],["ス","su"],["セ","se"],["ソ","so"],
+            ["タ","ta"],["チ","chi"],["ツ","tsu"],["テ","te"],["ト","to"],
+            ["ナ","na"],["ニ","ni"],["ヌ","nu"],["ネ","ne"],["ノ","no"],
+            ["ハ","ha"],["ヒ","hi"],["フ","fu"],["ヘ","he"],["ホ","ho"],
+            ["マ","ma"],["ミ","mi"],["ム","mu"],["メ","me"],["モ","mo"],
+            ["ヤ","ya"],["",""],["ユ","yu"],["",""],["ヨ","yo"],
+            ["ラ","ra"],["リ","ri"],["ル","ru"],["レ","re"],["ロ","ro"],
+            ["ワ","wa"],["",""],["",""],["",""],["ヲ","wo/o"],
+            ["ン","n"],["",""],["",""],["",""],["",""]
+        ],
+        dakuten: [
+            ["ガ","ga"],["ギ","gi"],["グ","gu"],["ゲ","ge"],["ゴ","go"],
+            ["ザ","za"],["ジ","ji"],["ズ","zu"],["ゼ","ze"],["ゾ","zo"],
+            ["ダ","da"],["ヂ","ji"],["ヅ","zu"],["デ","de"],["ド","do"],
+            ["バ","ba"],["ビ","bi"],["ブ","bu"],["ベ","be"],["ボ","bo"],
+            ["パ","pa"],["ピ","pi"],["プ","pu"],["ペ","pe"],["ポ","po"]
+        ]
+    }
+};
+
+function lsGet(key, fallback) {
+    try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+    } catch (e) { return fallback; }
+}
+function lsSet(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+}
+
+function getUsers() { return lsGet("js_users", []); }
+function getCurrentUser() { return lsGet("js_session", null); }
+function getCustomKotoba() { return lsGet("js_custom_kotoba", []); }
+function getCustomBunpou() { return lsGet("js_custom_bunpou", []); }
+function getCustomSoal() { return lsGet("js_custom_soal", []); }
+function getAllKotoba() { return [...getCustomKotoba(), ...BASE_KOTOBA]; }
+function getAllBunpou() { return [...getCustomBunpou(), ...BASE_BUNPOU]; }
+function getAllSoal() { return [...getCustomSoal(), ...BASE_SOAL]; }
+
+function getHafalIds() {
+    const user = getCurrentUser();
+    const key = user ? "js_hafal_" + user.username : "js_hafal_guest";
+    return lsGet(key, []);
+}
+function setHafalIds(ids) {
+    const user = getCurrentUser();
+    const key = user ? "js_hafal_" + user.username : "js_hafal_guest";
+    lsSet(key, ids);
+}
+function getRiwayat() {
+    const user = getCurrentUser();
+    if (!user) return [];
+    return lsGet("js_riwayat_" + user.username, []);
+}
+function saveRiwayat(entry) {
+    const user = getCurrentUser();
+    if (!user) return;
+    const list = getRiwayat();
+    list.unshift(entry);
+    lsSet("js_riwayat_" + user.username, list.slice(0, 30));
+}
+
+function esc(str) {
+    return String(str || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.style.display = "block";
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 2600);
+}
+
+function navigateTo(view) {
+    document.querySelectorAll(".view-section").forEach(s => s.classList.remove("active"));
+    const target = document.getElementById("view-" + view);
+    if (target) target.classList.add("active");
+    document.querySelectorAll(".nav-links button[data-nav]").forEach(b => {
+        b.classList.toggle("active", b.getAttribute("data-nav") === view);
+    });
+    if (view === "beranda") renderBeranda();
+    if (view === "kana") renderKana();
+    if (view === "kanji") renderKanji();
+    if (view === "kotoba") renderKotoba();
+    if (view === "flashcard") initFlashcards();
+    if (view === "bunpou") renderBunpou();
+    if (view === "bank-soal") renderBankSoal();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderNavAuth() {
+    const area = document.getElementById("nav-auth-area");
+    const user = getCurrentUser();
+    if (user) {
+        const init = esc(user.nama.trim().charAt(0).toUpperCase() || "U");
+        area.innerHTML = `<span class="nav-user"><span class="avatar-nav">${init}</span><span>${esc(user.nama)}</span><button onclick="handleLogout()" style="color:#fca5a5;">Keluar</button></span>`;
+    } else {
+        area.innerHTML = `<button onclick="openAuth('login')">Masuk</button><button onclick="openAuth('register')">Daftar</button>`;
+    }
+}
+
+function renderBeranda() {
+    renderNavAuth();
+    const user = getCurrentUser();
+    const kotoba = getAllKotoba();
+    const bunpou = getAllBunpou();
+    const soal = getAllSoal();
+    const users = getUsers();
+    const hafal = getHafalIds();
+
+    document.getElementById("hero-desc").textContent =
+        `Platform belajar bahasa Jepang kurikulum lengkap JLPT N5: Huruf Kana, ${KANJI_DATA.length} Kanji Wajib, ${kotoba.length} Kotoba Inti, ${bunpou.length} Pola Kalimat Bunpou, serta ${soal.length} Soal Standar Ujian.`;
+    document.getElementById("syllabus-kotoba-count").textContent = kotoba.length;
+    document.getElementById("syllabus-bunpou-count").textContent = bunpou.length;
+    document.getElementById("syllabus-soal-count").textContent = soal.length;
+
+    const actions = document.getElementById("hero-actions");
+    const stats = document.getElementById("beranda-stats");
+    const riwayatCard = document.getElementById("riwayat-card");
+
+    if (user) {
+        const riw = getRiwayat();
+        const avg = riw.length ? Math.round(riw.reduce((a, b) => a + b.skor, 0) / riw.length) : 0;
+        actions.innerHTML = `
+            <button class="btn btn-light" onclick="navigateTo('kuis')">Mulai Latihan Kuis</button>
+            <button class="btn btn-outline-light" onclick="navigateTo('flashcard')">Mode Flashcard</button>
+        `;
+        stats.innerHTML = `
+            <div class="card stat-card"><h3>Kotoba Dihafal</h3><div class="number">${hafal.length} / ${kotoba.length}</div></div>
+            <div class="card stat-card"><h3>Kuis Dikerjakan</h3><div class="number">${riw.length}x</div></div>
+            <div class="card stat-card"><h3>Rata-rata Skor Kamu</h3><div class="number">${avg}%</div></div>
+            <div class="card stat-card"><h3>Total Materi &amp; Soal N5</h3><div class="number">${bunpou.length + soal.length + KANJI_DATA.length}</div></div>
+        `;
+        riwayatCard.style.display = "block";
+        const rBody = document.getElementById("riwayat-body");
+        if (riw.length === 0) {
+            rBody.innerHTML = `<tr><td colspan="5">Kamu belum pernah mengerjakan kuis. Yuk coba sekarang!</td></tr>`;
+        } else {
+            rBody.innerHTML = riw.slice(0, 5).map((r, i) => `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td>${esc(r.kategori)}</td>
+                    <td>${r.benar} / ${r.total_soal}</td>
+                    <td><span class="badge ${r.skor >= 70 ? 'badge-success' : 'badge-warning'}">${r.skor}</span></td>
+                    <td>${esc(r.tanggal)}</td>
+                </tr>
+            `).join("");
+        }
+    } else {
+        actions.innerHTML = `
+            <button class="btn btn-light" onclick="openAuth('register')">Daftar Sekarang</button>
+            <button class="btn btn-outline-light" onclick="openAuth('login')">Masuk Akun</button>
+            <button class="btn btn-outline-light" onclick="navigateTo('kanji')">Silabus Kanji N5</button>
+        `;
+        stats.innerHTML = `
+            <div class="card stat-card"><h3>Bank Kotoba N5</h3><div class="number">${kotoba.length}</div></div>
+            <div class="card stat-card"><h3>Pola Bunpou N5</h3><div class="number">${bunpou.length}</div></div>
+            <div class="card stat-card"><h3>Bank Soal Ujian</h3><div class="number">${soal.length}</div></div>
+            <div class="card stat-card"><h3>Pelajar Terdaftar</h3><div class="number">${users.length}</div></div>
+        `;
+        riwayatCard.style.display = "none";
+    }
+
+    // Leaderboard
+    const lbBody = document.getElementById("leaderboard-body");
+    const ranked = users.map(u => {
+        const ur = lsGet("js_riwayat_" + u.username, []);
+        const totalPoin = ur.reduce((s, r) => s + r.skor, 0);
+        const rata = ur.length ? Math.round(totalPoin / ur.length) : 0;
+        return { nama: u.nama, username: u.username, total_main: ur.length, rata, totalPoin };
+    }).sort((a, b) => b.totalPoin - a.totalPoin || b.rata - a.rata).slice(0, 10);
+
+    if (ranked.length === 0) {
+        lbBody.innerHTML = `<tr><td colspan="6">Belum ada pelajar terdaftar. Daftar akun &amp; kerjakan kuis untuk masuk leaderboard!</td></tr>`;
+    } else {
+        lbBody.innerHTML = ranked.map((r, idx) => {
+            const rank = idx + 1;
+            const badge = rank === 1 ? `<span class="badge badge-success">#1 Juara</span>` : (rank <= 3 ? `<span class="badge badge-info">#${rank}</span>` : `#${rank}`);
+            const init = esc(r.nama.trim().charAt(0).toUpperCase() || "U");
+            return `<tr>
+                <td>${badge}</td>
+                <td><div class="user-cell"><span class="avatar-sm">${init}</span><strong>${esc(r.nama)}</strong></div></td>
+                <td>@${esc(r.username)}</td>
+                <td>${r.total_main}x</td>
+                <td>${r.rata}%</td>
+                <td><strong>${r.totalPoin} pts</strong></td>
+            </tr>`;
+        }).join("");
+    }
+}
+
+/* KANA */
+let currentKanaTab = "hiragana";
+function switchKanaTab(tab) {
+    currentKanaTab = tab;
+    document.getElementById("btn-tab-hira").className = tab === "hiragana" ? "btn btn-primary btn-sm" : "btn btn-secondary btn-sm";
+    document.getElementById("btn-tab-kata").className = tab === "katakana" ? "btn btn-primary btn-sm" : "btn btn-secondary btn-sm";
+    renderKana();
+}
+function renderKana() {
+    const d = KANA_DATA[currentKanaTab];
+    document.getElementById("kana-gojuon-grid").innerHTML = d.gojuon.map(([ch, rm]) =>
+        ch ? `<div class="kana-box"><div class="kana-char">${ch}</div><div class="kana-romaji">${rm}</div></div>` : `<div class="kana-box empty"></div>`
+    ).join("");
+    document.getElementById("kana-dakuten-grid").innerHTML = d.dakuten.map(([ch, rm]) =>
+        `<div class="kana-box"><div class="kana-char">${ch}</div><div class="kana-romaji">${rm}</div></div>`
+    ).join("");
+}
+
+/* KANJI */
+function renderKanji() {
+    const q = (document.getElementById("kanji-search").value || "").toLowerCase();
+    const list = KANJI_DATA.filter(k =>
+        k.kanji.includes(q) || k.onyomi.toLowerCase().includes(q) || k.kunyomi.toLowerCase().includes(q) || k.arti.toLowerCase().includes(q)
+    );
+    document.getElementById("kanji-grid").innerHTML = list.map(k => `
+        <div class="kanji-card">
+            <div class="kanji-big">${esc(k.kanji)}</div>
+            <div class="kanji-arti">${esc(k.arti)}</div>
+            <div class="kanji-read"><strong>On:</strong> ${esc(k.onyomi)}<br><strong>Kun:</strong> ${esc(k.kunyomi)}</div>
+        </div>
+    `).join("");
+}
+
+/* KOTOBA */
+function toggleHafal(id) {
+    const ids = getHafalIds();
+    const idx = ids.indexOf(id);
+    if (idx >= 0) ids.splice(idx, 1);
+    else ids.push(id);
+    setHafalIds(ids);
+    renderKotoba();
+}
+function renderKotoba() {
+    const q = (document.getElementById("kotoba-search").value || "").toLowerCase();
+    const kat = document.getElementById("kotoba-kategori").value;
+    const hafal = getHafalIds();
+    const list = getAllKotoba().filter(k => {
+        if (kat && k.kategori !== kat) return false;
+        if (q && !k.kanji.toLowerCase().includes(q) && !k.hiragana.toLowerCase().includes(q) && !k.arti.toLowerCase().includes(q)) return false;
+        return true;
+    });
+    const body = document.getElementById("kotoba-body");
+    if (list.length === 0) {
+        body.innerHTML = `<tr><td colspan="7">Kotoba tidak ditemukan.</td></tr>`;
+        return;
+    }
+    body.innerHTML = list.map((k, i) => {
+        const isHafal = hafal.includes(k.id);
+        const isCustom = String(k.id).startsWith("c_");
+        return `<tr>
+            <td>${i + 1}</td>
+            <td class="jp-text"><strong>${esc(k.kanji)}</strong></td>
+            <td class="jp-text">${esc(k.hiragana)}</td>
+            <td>${esc(k.arti)}</td>
+            <td><span class="badge badge-info">${esc(k.kategori)}</span></td>
+            <td><button class="btn btn-sm ${isHafal ? 'btn-success' : 'btn-secondary'}" onclick="toggleHafal(${JSON.stringify(k.id)})">${isHafal ? 'Sudah Hafal' : 'Tandai Hafal'}</button></td>
+            <td>${isCustom ? `<button class="btn btn-secondary btn-sm" onclick="editKotoba('${k.id}')">Edit</button> <button class="btn btn-danger btn-sm" onclick="deleteKotoba('${k.id}')">Hapus</button>` : '-'}</td>
+        </tr>`;
+    }).join("");
+}
+
+function openKotobaModal(item = null) {
+    document.getElementById("modal-kotoba-title").textContent = item ? "Edit Kotoba" : "Tambah Kotoba";
+    document.getElementById("edit-kotoba-id").value = item ? item.id : "";
+    document.getElementById("form-kotoba-kanji").value = item ? item.kanji : "";
+    document.getElementById("form-kotoba-hira").value = item ? item.hiragana : "";
+    document.getElementById("form-kotoba-arti").value = item ? item.arti : "";
+    document.getElementById("form-kotoba-kat").value = item ? item.kategori : "Kata Benda";
+    document.getElementById("modal-kotoba").classList.add("open");
+}
+function editKotoba(id) {
+    const item = getCustomKotoba().find(x => x.id === id);
+    if (item) openKotobaModal(item);
+}
+function deleteKotoba(id) {
+    lsSet("js_custom_kotoba", getCustomKotoba().filter(x => x.id !== id));
+    renderKotoba();
+    showToast("Kotoba dihapus.");
+}
+function saveKotoba(e) {
+    e.preventDefault();
+    const id = document.getElementById("edit-kotoba-id").value;
+    const kanji = document.getElementById("form-kotoba-kanji").value.trim() || "-";
+    const hiragana = document.getElementById("form-kotoba-hira").value.trim();
+    const arti = document.getElementById("form-kotoba-arti").value.trim();
+    const kategori = document.getElementById("form-kotoba-kat").value;
+    const list = getCustomKotoba();
+    if (id) {
+        const idx = list.findIndex(x => x.id === id);
+        if (idx >= 0) list[idx] = { ...list[idx], kanji, hiragana, arti, kategori };
+    } else {
+        list.unshift({ id: "c_" + Date.now(), kanji, hiragana, arti, kategori, author: (getCurrentUser()?.nama || "Pengguna") });
+    }
+    lsSet("js_custom_kotoba", list);
+    closeModal("modal-kotoba");
+    renderKotoba();
+    showToast("Kotoba berhasil disimpan!");
+}
+
+/* FLASHCARD */
+let fcList = [], fcIdx = 0, fcFlipped = false;
+function initFlashcards() {
+    const f = document.getElementById("fc-filter").value;
+    const hafal = getHafalIds();
+    fcList = getAllKotoba().filter(k => {
+        if (f === "belum") return !hafal.includes(k.id);
+        if (f !== "semua") return k.kategori === f;
+        return true;
+    });
+    fcIdx = 0; fcFlipped = false;
+    renderFlashcard();
+}
+function renderFlashcard() {
+    if (fcList.length === 0) {
+        document.getElementById("fc-counter").textContent = "0 / 0";
+        document.getElementById("fc-kanji").textContent = "Kosong";
+        document.getElementById("fc-hira").style.display = "none";
+        document.getElementById("fc-arti").style.display = "none";
+        return;
+    }
+    const item = fcList[fcIdx];
+    const hafal = getHafalIds().includes(item.id);
+    document.getElementById("fc-counter").textContent = `Kartu ${fcIdx + 1} dari ${fcList.length} (${item.kategori})`;
+    document.getElementById("fc-kanji").textContent = item.kanji !== "-" ? item.kanji : item.hiragana;
+    document.getElementById("fc-hira").textContent = item.hiragana;
+    document.getElementById("fc-arti").textContent = item.arti;
+    document.getElementById("fc-hira").style.display = fcFlipped ? "block" : "none";
+    document.getElementById("fc-arti").style.display = fcFlipped ? "block" : "none";
+    document.getElementById("fc-hint").style.display = fcFlipped ? "none" : "block";
+    const btn = document.getElementById("fc-toggle-hafal");
+    btn.className = hafal ? "btn btn-success" : "btn btn-secondary";
+    btn.textContent = hafal ? "Sudah Hafal ✓" : "Tandai Hafal";
+}
+function flipFlashcard() { fcFlipped = !fcFlipped; renderFlashcard(); }
+function nextFlashcard() { if (fcList.length) { fcIdx = (fcIdx + 1) % fcList.length; fcFlipped = false; renderFlashcard(); } }
+function prevFlashcard() { if (fcList.length) { fcIdx = (fcIdx - 1 + fcList.length) % fcList.length; fcFlipped = false; renderFlashcard(); } }
+function toggleFlashcardHafal() {
+    if (!fcList.length) return;
+    toggleHafal(fcList[fcIdx].id);
+    renderFlashcard();
+}
+
+/* BUNPOU */
+function renderBunpou() {
+    const q = (document.getElementById("bunpou-search").value || "").toLowerCase();
+    const lvl = document.getElementById("bunpou-level").value;
+    const list = getAllBunpou().filter(b => {
+        if (lvl && b.level !== lvl) return false;
+        if (q && !b.judul_pola.toLowerCase().includes(q) && !b.rumus.toLowerCase().includes(q) && !b.penjelasan.toLowerCase().includes(q) && !b.contoh_jp.toLowerCase().includes(q)) return false;
+        return true;
+    });
+    const wrap = document.getElementById("bunpou-list");
+    if (list.length === 0) {
+        wrap.innerHTML = `<div class="card"><p>Belum ada catatan pola kalimat yang sesuai.</p></div>`;
+        return;
+    }
+    wrap.innerHTML = list.map(b => {
+        const isCustom = String(b.id).startsWith("c_");
+        return `<div class="card">
+            <div class="page-header" style="margin-bottom:8px;">
+                <div>
+                    <span class="badge badge-info">${esc(b.level)}</span>
+                    <strong style="font-size:18px; margin-left:6px; color:#162b49;">${esc(b.judul_pola)}</strong>
+                </div>
+                <div style="font-size:12px; color:#5c667a;">
+                    Oleh: ${esc(b.author || "Sistem")}
+                    ${isCustom ? `<button class="btn btn-secondary btn-sm" onclick="editBunpou('${b.id}')">Edit</button> <button class="btn btn-danger btn-sm" onclick="deleteBunpou('${b.id}')">Hapus</button>` : ""}
+                </div>
+            </div>
+            <div class="rumus-box jp-text">Pola: ${esc(b.rumus)}</div>
+            <p style="font-size:14px; margin-bottom:8px;">${esc(b.penjelasan)}</p>
+            <div class="contoh-box">
+                <div class="jp-text"><strong>Contoh:</strong> ${esc(b.contoh_jp)}</div>
+                <div style="font-size:13px; color:#5c667a; margin-top:2px;">Artinya: ${esc(b.contoh_id)}</div>
+            </div>
+        </div>`;
+    }).join("");
+}
+
+function openBunpouModal(item = null) {
+    document.getElementById("modal-bunpou-title").textContent = item ? "Edit Pola Kalimat" : "Tambah Pola Kalimat";
+    document.getElementById("edit-bunpou-id").value = item ? item.id : "";
+    document.getElementById("form-bunpou-level").value = item ? item.level : "N5";
+    document.getElementById("form-bunpou-judul").value = item ? item.judul_pola : "";
+    document.getElementById("form-bunpou-rumus").value = item ? item.rumus : "";
+    document.getElementById("form-bunpou-penjelasan").value = item ? item.penjelasan : "";
+    document.getElementById("form-bunpou-jp").value = item ? item.contoh_jp : "";
+    document.getElementById("form-bunpou-id").value = item ? item.contoh_id : "";
+    document.getElementById("modal-bunpou").classList.add("open");
+}
+function editBunpou(id) {
+    const item = getCustomBunpou().find(x => x.id === id);
+    if (item) openBunpouModal(item);
+}
+function deleteBunpou(id) {
+    lsSet("js_custom_bunpou", getCustomBunpou().filter(x => x.id !== id));
+    renderBunpou();
+    showToast("Pola kalimat dihapus.");
+}
+function saveBunpou(e) {
+    e.preventDefault();
+    const id = document.getElementById("edit-bunpou-id").value;
+    const obj = {
+        level: document.getElementById("form-bunpou-level").value,
+        judul_pola: document.getElementById("form-bunpou-judul").value.trim(),
+        rumus: document.getElementById("form-bunpou-rumus").value.trim(),
+        penjelasan: document.getElementById("form-bunpou-penjelasan").value.trim(),
+        contoh_jp: document.getElementById("form-bunpou-jp").value.trim(),
+        contoh_id: document.getElementById("form-bunpou-id").value.trim(),
+        author: getCurrentUser()?.nama || "Pengguna"
+    };
+    const list = getCustomBunpou();
+    if (id) {
+        const idx = list.findIndex(x => x.id === id);
+        if (idx >= 0) list[idx] = { ...list[idx], ...obj };
+    } else {
+        list.unshift({ id: "c_" + Date.now(), ...obj });
+    }
+    lsSet("js_custom_bunpou", list);
+    closeModal("modal-bunpou");
+    renderBunpou();
+    showToast("Pola kalimat berhasil disimpan!");
+}
+
+/* BANK SOAL */
+function renderBankSoal() {
+    const q = (document.getElementById("soal-search").value || "").toLowerCase();
+    const kat = document.getElementById("soal-kategori").value;
+    const list = getAllSoal().filter(s => {
+        if (kat && s.kategori !== kat) return false;
+        if (q && !s.pertanyaan.toLowerCase().includes(q) && !s.materi.toLowerCase().includes(q)) return false;
+        return true;
+    });
+    const body = document.getElementById("soal-body");
+    if (list.length === 0) {
+        body.innerHTML = `<tr><td colspan="7">Data soal tidak ditemukan.</td></tr>`;
+        return;
+    }
+    body.innerHTML = list.map((s, i) => {
+        const keyCol = "opsi_" + s.jawaban_benar.toLowerCase();
+        const keyTxt = s[keyCol] || "";
+        const isCustom = String(s.id).startsWith("c_");
+        return `<tr>
+            <td>${i + 1}</td>
+            <td><span class="badge badge-info">${esc(s.kategori)}</span></td>
+            <td>${esc(s.materi)}</td>
+            <td class="jp-text">${s.pertanyaan}</td>
+            <td class="jp-text"><span class="badge badge-success">${esc(s.jawaban_benar)}. ${esc(keyTxt)}</span></td>
+            <td>${esc(s.author || "Sistem")}</td>
+            <td>${isCustom ? `<button class="btn btn-secondary btn-sm" onclick="editSoal('${s.id}')">Edit</button> <button class="btn btn-danger btn-sm" onclick="deleteSoal('${s.id}')">Hapus</button>` : "-"}</td>
+        </tr>`;
+    }).join("");
+}
+
+function openSoalModal(item = null) {
+    document.getElementById("modal-soal-title").textContent = item ? "Edit Soal" : "Sumbang Soal Latihan";
+    document.getElementById("edit-soal-id").value = item ? item.id : "";
+    document.getElementById("form-soal-kat").value = item ? item.kategori : "Bunpou";
+    document.getElementById("form-soal-materi").value = item ? item.materi : "";
+    document.getElementById("form-soal-tanya").value = item ? item.pertanyaan.replace(/<br\s*\/?>/gi, "\n") : "";
+    document.getElementById("form-soal-a").value = item ? item.opsi_a : "";
+    document.getElementById("form-soal-b").value = item ? item.opsi_b : "";
+    document.getElementById("form-soal-c").value = item ? item.opsi_c : "";
+    document.getElementById("form-soal-d").value = item ? item.opsi_d : "";
+    document.getElementById("form-soal-kunci").value = item ? item.jawaban_benar : "A";
+    document.getElementById("modal-soal").classList.add("open");
+}
+function editSoal(id) {
+    const item = getCustomSoal().find(x => x.id === id);
+    if (item) openSoalModal(item);
+}
+function deleteSoal(id) {
+    lsSet("js_custom_soal", getCustomSoal().filter(x => x.id !== id));
+    renderBankSoal();
+    showToast("Soal dihapus.");
+}
+function saveSoal(e) {
+    e.preventDefault();
+    const id = document.getElementById("edit-soal-id").value;
+    const obj = {
+        kategori: document.getElementById("form-soal-kat").value,
+        materi: document.getElementById("form-soal-materi").value.trim(),
+        pertanyaan: esc(document.getElementById("form-soal-tanya").value.trim()).replace(/\n/g, "<br>"),
+        opsi_a: document.getElementById("form-soal-a").value.trim(),
+        opsi_b: document.getElementById("form-soal-b").value.trim(),
+        opsi_c: document.getElementById("form-soal-c").value.trim(),
+        opsi_d: document.getElementById("form-soal-d").value.trim(),
+        jawaban_benar: document.getElementById("form-soal-kunci").value,
+        author: getCurrentUser()?.nama || "Pengguna"
+    };
+    const list = getCustomSoal();
+    if (id) {
+        const idx = list.findIndex(x => x.id === id);
+        if (idx >= 0) list[idx] = { ...list[idx], ...obj };
+    } else {
+        list.unshift({ id: "c_" + Date.now(), ...obj });
+    }
+    lsSet("js_custom_soal", list);
+    closeModal("modal-soal");
+    renderBankSoal();
+    showToast("Soal berhasil disimpan!");
+}
+
+/* ARENA KUIS */
+let quizQuestions = [], quizAnswers = {}, quizIdx = 0, quizCategory = "Semua";
+function startQuiz() {
+    quizCategory = document.getElementById("kuis-kat").value;
+    const count = parseInt(document.getElementById("kuis-jml").value, 10);
+    let pool = getAllSoal();
+    if (quizCategory !== "Semua") pool = pool.filter(s => s.kategori === quizCategory);
+    pool = [...pool].sort(() => Math.random() - 0.5).slice(0, count);
+    if (pool.length === 0) { showToast("Belum ada soal di kategori ini."); return; }
+    quizQuestions = pool;
+    quizAnswers = {};
+    quizIdx = 0;
+    document.getElementById("kuis-setup").style.display = "none";
+    document.getElementById("kuis-result").style.display = "none";
+    document.getElementById("kuis-play").style.display = "block";
+    renderQuizQuestion();
+}
+function renderQuizQuestion() {
+    const q = quizQuestions[quizIdx];
+    document.getElementById("kuis-progress").textContent = `Soal ${quizIdx + 1} / ${quizQuestions.length}`;
+    document.getElementById("kuis-topic").textContent = `${q.kategori} - ${q.materi}`;
+    document.getElementById("kuis-question").innerHTML = q.pertanyaan;
+    const opts = [["A", q.opsi_a], ["B", q.opsi_b], ["C", q.opsi_c], ["D", q.opsi_d]];
+    document.getElementById("kuis-options").innerHTML = opts.map(([letter, text]) =>
+        `<button class="quiz-option ${quizAnswers[quizIdx] === letter ? 'selected' : ''}" onclick="selectQuizOption('${letter}')"><strong>${letter}.</strong> ${esc(text)}</button>`
+    ).join("");
+    document.getElementById("kuis-next-btn").textContent = quizIdx === quizQuestions.length - 1 ? "Selesai & Lihat Skor" : "Lanjut →";
+}
+function selectQuizOption(letter) {
+    quizAnswers[quizIdx] = letter;
+    renderQuizQuestion();
+}
+function prevQuizQuestion() {
+    if (quizIdx > 0) { quizIdx--; renderQuizQuestion(); }
+}
+function nextQuizQuestion() {
+    if (quizIdx < quizQuestions.length - 1) { quizIdx++; renderQuizQuestion(); }
+    else finishQuiz();
+}
+function finishQuiz() {
+    let benar = 0;
+    const reviewHtml = quizQuestions.map((q, idx) => {
+        const userAns = quizAnswers[idx] || "-";
+        const ok = userAns === q.jawaban_benar;
+        if (ok) benar++;
+        return `<div style="padding:12px; border-bottom:1px solid #e2e8f0;">
+            <div class="jp-text"><strong>${idx + 1}.</strong> ${q.pertanyaan}</div>
+            <div style="font-size:13px; margin-top:4px;">
+                Jawabanmu: <span class="badge ${ok ? 'badge-success' : 'badge-danger'}">${esc(userAns)}</span>
+                &nbsp;Kunci: <span class="badge badge-info">${esc(q.jawaban_benar)}</span>
+            </div>
+        </div>`;
+    }).join("");
+    const skor = Math.round((benar / quizQuestions.length) * 100);
+    const now = new Date();
+    const tgl = now.toLocaleDateString("id-ID") + " " + now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+    saveRiwayat({ kategori: quizCategory, benar, total_soal: quizQuestions.length, skor, tanggal: tgl });
+
+    document.getElementById("kuis-play").style.display = "none";
+    const res = document.getElementById("kuis-result");
+    res.style.display = "block";
+    res.innerHTML = `
+        <div class="page-header">
+            <h2>Hasil Latihan Kuis</h2>
+            <span class="badge ${skor >= 70 ? 'badge-success' : 'badge-warning'}" style="font-size:16px; padding:6px 14px;">Skor: ${skor}%</span>
+        </div>
+        <p style="margin-bottom:16px;">Kamu menjawab benar <strong>${benar}</strong> dari <strong>${quizQuestions.length}</strong> soal.${getCurrentUser() ? " Skor sudah disimpan ke riwayat & leaderboard!" : " Masuk akun jika ingin menyimpan skor ke leaderboard."}</p>
+        <div style="margin-bottom:16px; display:flex; gap:10px;">
+            <button class="btn btn-primary" onclick="resetQuiz()">Coba Kuis Lagi</button>
+            <button class="btn btn-secondary" onclick="navigateTo('beranda')">Kembali ke Beranda</button>
+        </div>
+        <div>${reviewHtml}</div>
+    `;
+}
+function resetQuiz() {
+    document.getElementById("kuis-result").style.display = "none";
+    document.getElementById("kuis-setup").style.display = "block";
+}
+
+/* AUTH */
+function openAuth(mode) {
+    switchAuthMode(mode);
+    navigateTo("auth");
+}
+function switchAuthMode(mode) {
+    document.getElementById("auth-alert").innerHTML = "";
+    document.getElementById("tab-login").classList.toggle("active", mode === "login");
+    document.getElementById("tab-register").classList.toggle("active", mode === "register");
+    document.getElementById("login-form").style.display = mode === "login" ? "block" : "none";
+    document.getElementById("register-form").style.display = mode === "register" ? "block" : "none";
+}
+function handleLogin(e) {
+    e.preventDefault();
+    const id = document.getElementById("login-username").value.trim().toLowerCase();
+    const pass = document.getElementById("login-password").value;
+    const u = getUsers().find(x => (x.username.toLowerCase() === id || x.nama.toLowerCase() === id) && x.password === pass);
+    if (!u) {
+        document.getElementById("auth-alert").innerHTML = `<div class="alert alert-danger">Username/nama atau password belum cocok.</div>`;
+        return;
+    }
+    lsSet("js_session", { nama: u.nama, username: u.username });
+    showToast("Selamat datang kembali, " + u.nama + "!");
+    navigateTo("beranda");
+}
+function handleRegister(e) {
+    e.preventDefault();
+    const nama = document.getElementById("reg-nama").value.trim();
+    const username = document.getElementById("reg-username").value.trim().toLowerCase();
+    const pass = document.getElementById("reg-password").value;
+    const konf = document.getElementById("reg-konfirmasi").value;
+    const alertBox = document.getElementById("auth-alert");
+    if (!/^[a-z0-9_]{3,20}$/.test(username)) {
+        alertBox.innerHTML = `<div class="alert alert-danger">Username harus huruf kecil, angka, atau underscore (3-20 karakter).</div>`;
+        return;
+    }
+    if (pass.length < 5) {
+        alertBox.innerHTML = `<div class="alert alert-danger">Password minimal 5 karakter.</div>`;
+        return;
+    }
+    if (pass !== konf) {
+        alertBox.innerHTML = `<div class="alert alert-danger">Konfirmasi password tidak cocok.</div>`;
+        return;
+    }
+    const users = getUsers();
+    if (users.some(u => u.username === username)) {
+        alertBox.innerHTML = `<div class="alert alert-danger">Username sudah dipakai, pilih yang lain.</div>`;
+        return;
+    }
+    users.push({ nama, username, password: pass });
+    lsSet("js_users", users);
+    lsSet("js_session", { nama, username });
+    showToast("Pendaftaran berhasil!");
+    navigateTo("beranda");
+}
+function handleLogout() {
+    lsSet("js_session", null);
+    showToast("Kamu telah keluar.");
+    navigateTo("beranda");
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+renderBeranda();
+</script>
+</body>
+</html>
